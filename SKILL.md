@@ -127,10 +127,10 @@ This skill is a **data access layer**. When the user's request involves any of t
 No API key or 401/403 → guide user to:
 
 - Subscribe: **[https://blave.org/landing/en/pricing#api](https://blave.org/landing/en/pricing#api)** — $629/year, 14-day free trial
-- Once the account is on plan billing, a key the user created themselves needs an **API plan**; a Blave Agent plan covers only the keys Blave Agent issues (cloud machine, desktop app) — `references/blave-api.md` › *Which key, which plan*
+- Once the account is on plan billing, a key the user created themselves needs an **API plan**; a Blave Agent plan covers only the keys Blave Agent issues (cloud machine, desktop app) — `references/blave-api.md` › *Key rules* (under *Conventions*)
 - Create key: **[https://blave.org/landing/en/api?tab=blave](https://blave.org/landing/en/api?tab=blave)**
 
-Add to `.env`: `blave_api_key=...` and `blave_secret_key=...`
+Add to `.env`: `blave_api_key=...` and `blave_secret_key=...` — the Blave Agent desktop app writes these automatically after sign-in (when the account includes data); add them by hand only in your own environment.
 
 **Auth headers:** `api-key: $blave_api_key` | `secret-key: $blave_secret_key`
 
