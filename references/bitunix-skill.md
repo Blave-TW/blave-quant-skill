@@ -46,6 +46,7 @@ sign   = SHA256(digest + secret_key)
 
 ```python
 import hashlib, json, time, uuid, requests
+from urllib.parse import quote
 
 FAPI = "https://fapi.bitunix.com"
 
@@ -61,7 +62,8 @@ def bitunix(method, path, key, secret, params=None, host=FAPI):
                "language": "en-US", "Content-Type": "application/json"}
     url = host + path
     if method == "GET" and params:
-        url += "?" + "&".join(f"{k}={wire(v)}" for k, v in sorted(params.items()))
+        # sign the raw values, URL-encode only what goes on the wire (e.g. symbols=BTCUSDT,ETHUSDT)
+        url += "?" + "&".join(f"{k}={quote(wire(v), safe='')}" for k, v in sorted(params.items()))
     r = requests.request(method, url, headers=headers, data=body or None, timeout=15)
     data = r.json()
     if str(data.get("code")) != "0":          # errors arrive as HTTP 200 with a non-zero code
