@@ -98,25 +98,25 @@ moves lines (command in the comment under the table).
 | 4859 | `GET /studio/market/twmarket/institutional` | Taiwan Market (大盤) |
 | 4903 | `GET /studio/market/twmarket/margin` | Taiwan Market (大盤) |
 | 4946 | `GET /studio/market/twmarket/margin_maintenance` | Taiwan Market (大盤) |
-| 4999 | `GET /studio/market/twmarket/dividend_points` | Taiwan Market (大盤) |
-| 5061 | `GET /studio/market/twfutures/ohlcv/<symbol>/<schema>` | Taiwan Futures & Options |
-| 5146 | `GET /studio/market/twfutures/ohlcv/symbols` | Taiwan Futures & Options |
-| 5174 | `GET /studio/market/twfutures/ohlcv/<symbol>/export/<year>` | Taiwan Futures & Options |
-| 5227 | `GET /studio/market/twfutures/bid_ask_vol/<symbol>` | Taiwan Futures & Options |
-| 5279 | `GET /studio/market/twfutures/daily/<futures_id>` | Taiwan Futures & Options |
-| 5334 | `GET /studio/market/twfutures/stock_futures/list` | Taiwan Futures & Options |
-| 5392 | `GET /studio/market/twfutures/stock_futures/liquidity_ranking` | Taiwan Futures & Options |
-| 5448 | `GET /studio/market/twfutures/stock_futures/batch/daily` | Taiwan Futures & Options |
-| 5488 | `GET /studio/market/twfutures/institutional/<futures_id>` | Taiwan Futures & Options |
-| 5545 | `GET /studio/market/twfutures/large_traders/<futures_id>` | Taiwan Futures & Options |
-| 5596 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>` | Taiwan Futures & Options |
-| 5671 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>/history` | Taiwan Futures & Options |
-| 5732 | `GET /studio/market/twfutures/option/institutional/<option_id>` | Taiwan Futures & Options |
-| 5769 | `GET /studio/market/twfutures/option/large_traders/<option_id>` | Taiwan Futures & Options |
-| 5807 | `GET /studio/market/twfutures/option/pcr` | Taiwan Futures & Options |
-| 5855 | `GET /studio/market/twfutures/carrying_cost/<identity>` | Taiwan Futures & Options |
-| 5956 | `GET /studio/market/db/ohlcv/<dataset>/<symbol>/<schema>` | Commodities |
-| 6017 | `GET /studio/market/anue/economic_calendar` | Macro |
+| 5000 | `GET /studio/market/twmarket/dividend_points` | Taiwan Market (大盤) |
+| 5062 | `GET /studio/market/twfutures/ohlcv/<symbol>/<schema>` | Taiwan Futures & Options |
+| 5147 | `GET /studio/market/twfutures/ohlcv/symbols` | Taiwan Futures & Options |
+| 5175 | `GET /studio/market/twfutures/ohlcv/<symbol>/export/<year>` | Taiwan Futures & Options |
+| 5228 | `GET /studio/market/twfutures/bid_ask_vol/<symbol>` | Taiwan Futures & Options |
+| 5280 | `GET /studio/market/twfutures/daily/<futures_id>` | Taiwan Futures & Options |
+| 5335 | `GET /studio/market/twfutures/stock_futures/list` | Taiwan Futures & Options |
+| 5393 | `GET /studio/market/twfutures/stock_futures/liquidity_ranking` | Taiwan Futures & Options |
+| 5449 | `GET /studio/market/twfutures/stock_futures/batch/daily` | Taiwan Futures & Options |
+| 5489 | `GET /studio/market/twfutures/institutional/<futures_id>` | Taiwan Futures & Options |
+| 5546 | `GET /studio/market/twfutures/large_traders/<futures_id>` | Taiwan Futures & Options |
+| 5597 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>` | Taiwan Futures & Options |
+| 5672 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>/history` | Taiwan Futures & Options |
+| 5733 | `GET /studio/market/twfutures/option/institutional/<option_id>` | Taiwan Futures & Options |
+| 5770 | `GET /studio/market/twfutures/option/large_traders/<option_id>` | Taiwan Futures & Options |
+| 5808 | `GET /studio/market/twfutures/option/pcr` | Taiwan Futures & Options |
+| 5856 | `GET /studio/market/twfutures/carrying_cost/<identity>` | Taiwan Futures & Options |
+| 5957 | `GET /studio/market/db/ohlcv/<dataset>/<symbol>/<schema>` | Commodities |
+| 6018 | `GET /studio/market/anue/economic_calendar` | Macro |
 <!-- index:end -->
 <!-- regenerate (from the repo root): python3 - <<'EOF'
 import re
@@ -4990,8 +4990,9 @@ data = requests.get(f"{BASE_URL}/studio/market/twmarket/margin_maintenance", hea
 **Notes**
 - Covers TWSE-listed (上市) stocks only; there is no OTC (上櫃) series.
 - The ratio is the market value of the stocks bought on margin over the margin loans, in percent.
-  A single account is called for more margin below 130%, so a whole-market figure falling toward
-  that level means more forced selling is possible.
+  A single account is called for more margin below 120% (lowered from 130% on 2026-11-24; Taiwan's
+  FSC describes the cut as a temporary measure), so a whole-market figure falling toward that level
+  means more forced selling is possible.
 - Server cache: 5 minutes.
 
 ---
