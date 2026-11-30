@@ -88,35 +88,35 @@ moves lines (command in the comment under the table).
 | 4109 | `GET /studio/market/twstock/sector/breadth` | Taiwan Stock |
 | 4160 | `GET /studio/market/twstock/sector/constituents/<slug>` | Taiwan Stock |
 | 4221 | `GET /studio/market/twstock/theme/overview` | Taiwan Stock |
-| 4313 | `GET /studio/market/twstock/theme/constituents/<slug>` | Taiwan Stock |
-| 4399 | `GET /studio/market/twstock/theme/<slug>/index` | Taiwan Stock |
-| 4463 | `GET /studio/market/twstock/chip_breadth/<scope>` | Taiwan Stock |
-| 4539 | `GET /studio/market/twstock/chip_breadth/<scope>/<slug>` | Taiwan Stock |
-| 4622 | `POST /studio/market/twstock/screener/run` | Taiwan Stock |
-| 4773 | `GET /studio/market/twmarket/index/<index_id>` | Taiwan Market (大盤) |
-| 4816 | `GET /studio/market/twmarket/turnover` | Taiwan Market (大盤) |
-| 4859 | `GET /studio/market/twmarket/institutional` | Taiwan Market (大盤) |
-| 4903 | `GET /studio/market/twmarket/margin` | Taiwan Market (大盤) |
-| 4946 | `GET /studio/market/twmarket/margin_maintenance` | Taiwan Market (大盤) |
-| 5000 | `GET /studio/market/twmarket/dividend_points` | Taiwan Market (大盤) |
-| 5062 | `GET /studio/market/twfutures/ohlcv/<symbol>/<schema>` | Taiwan Futures & Options |
-| 5147 | `GET /studio/market/twfutures/ohlcv/symbols` | Taiwan Futures & Options |
-| 5175 | `GET /studio/market/twfutures/ohlcv/<symbol>/export/<year>` | Taiwan Futures & Options |
-| 5228 | `GET /studio/market/twfutures/bid_ask_vol/<symbol>` | Taiwan Futures & Options |
-| 5280 | `GET /studio/market/twfutures/daily/<futures_id>` | Taiwan Futures & Options |
-| 5335 | `GET /studio/market/twfutures/stock_futures/list` | Taiwan Futures & Options |
-| 5393 | `GET /studio/market/twfutures/stock_futures/liquidity_ranking` | Taiwan Futures & Options |
-| 5449 | `GET /studio/market/twfutures/stock_futures/batch/daily` | Taiwan Futures & Options |
-| 5489 | `GET /studio/market/twfutures/institutional/<futures_id>` | Taiwan Futures & Options |
-| 5546 | `GET /studio/market/twfutures/large_traders/<futures_id>` | Taiwan Futures & Options |
-| 5597 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>` | Taiwan Futures & Options |
-| 5672 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>/history` | Taiwan Futures & Options |
-| 5733 | `GET /studio/market/twfutures/option/institutional/<option_id>` | Taiwan Futures & Options |
-| 5770 | `GET /studio/market/twfutures/option/large_traders/<option_id>` | Taiwan Futures & Options |
-| 5808 | `GET /studio/market/twfutures/option/pcr` | Taiwan Futures & Options |
-| 5856 | `GET /studio/market/twfutures/carrying_cost/<identity>` | Taiwan Futures & Options |
-| 5957 | `GET /studio/market/db/ohlcv/<dataset>/<symbol>/<schema>` | Commodities |
-| 6018 | `GET /studio/market/anue/economic_calendar` | Macro |
+| 4316 | `GET /studio/market/twstock/theme/constituents/<slug>` | Taiwan Stock |
+| 4402 | `GET /studio/market/twstock/theme/<slug>/index` | Taiwan Stock |
+| 4466 | `GET /studio/market/twstock/chip_breadth/<scope>` | Taiwan Stock |
+| 4542 | `GET /studio/market/twstock/chip_breadth/<scope>/<slug>` | Taiwan Stock |
+| 4625 | `POST /studio/market/twstock/screener/run` | Taiwan Stock |
+| 4776 | `GET /studio/market/twmarket/index/<index_id>` | Taiwan Market (大盤) |
+| 4819 | `GET /studio/market/twmarket/turnover` | Taiwan Market (大盤) |
+| 4862 | `GET /studio/market/twmarket/institutional` | Taiwan Market (大盤) |
+| 4906 | `GET /studio/market/twmarket/margin` | Taiwan Market (大盤) |
+| 4949 | `GET /studio/market/twmarket/margin_maintenance` | Taiwan Market (大盤) |
+| 5003 | `GET /studio/market/twmarket/dividend_points` | Taiwan Market (大盤) |
+| 5065 | `GET /studio/market/twfutures/ohlcv/<symbol>/<schema>` | Taiwan Futures & Options |
+| 5150 | `GET /studio/market/twfutures/ohlcv/symbols` | Taiwan Futures & Options |
+| 5178 | `GET /studio/market/twfutures/ohlcv/<symbol>/export/<year>` | Taiwan Futures & Options |
+| 5231 | `GET /studio/market/twfutures/bid_ask_vol/<symbol>` | Taiwan Futures & Options |
+| 5283 | `GET /studio/market/twfutures/daily/<futures_id>` | Taiwan Futures & Options |
+| 5338 | `GET /studio/market/twfutures/stock_futures/list` | Taiwan Futures & Options |
+| 5396 | `GET /studio/market/twfutures/stock_futures/liquidity_ranking` | Taiwan Futures & Options |
+| 5452 | `GET /studio/market/twfutures/stock_futures/batch/daily` | Taiwan Futures & Options |
+| 5492 | `GET /studio/market/twfutures/institutional/<futures_id>` | Taiwan Futures & Options |
+| 5549 | `GET /studio/market/twfutures/large_traders/<futures_id>` | Taiwan Futures & Options |
+| 5600 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>` | Taiwan Futures & Options |
+| 5675 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>/history` | Taiwan Futures & Options |
+| 5736 | `GET /studio/market/twfutures/option/institutional/<option_id>` | Taiwan Futures & Options |
+| 5773 | `GET /studio/market/twfutures/option/large_traders/<option_id>` | Taiwan Futures & Options |
+| 5811 | `GET /studio/market/twfutures/option/pcr` | Taiwan Futures & Options |
+| 5859 | `GET /studio/market/twfutures/carrying_cost/<identity>` | Taiwan Futures & Options |
+| 5960 | `GET /studio/market/db/ohlcv/<dataset>/<symbol>/<schema>` | Commodities |
+| 6021 | `GET /studio/market/anue/economic_calendar` | Macro |
 <!-- index:end -->
 <!-- regenerate (from the repo root): python3 - <<'EOF'
 import re
@@ -4235,12 +4235,13 @@ body = requests.get(f"{BASE_URL}/studio/market/twstock/sector/constituents/semic
 |---|---|---|---|---|---|---|
 | `window` | query | int | no | `20` | `10`, `20`, `60` | Trading days for the window flow sums |
 
-**Response** — one object (no `data` wrapper): `{"date", "list_ym", "first_ym", "list_age_days", "stale_months", "pctl_includes_backfill", "summary", "themes": [...], "flow_caps"}`.
+**Response** — one object (no `data` wrapper): `{"date", "list_ym", "published_at", "first_ym", "list_age_days", "stale_months", "pctl_includes_backfill", "summary", "themes": [...], "flow_caps"}`.
 
 | Field | Type | Unit | Description |
 |---|---|---|---|
 | `date` | string | — | Latest trading day of the theme indices |
-| `list_ym` | string | — | Month of the newest theme lists, `YYYY-MM` |
+| `list_ym` | string | — | Month the newest theme lists shipped, `YYYY-MM` (lists are reviewed every quarter, so it skips months) |
+| `published_at` | string | — | Day the newest lists were published — the date of the latest review, `YYYY-MM-DD` |
 | `first_ym` | string | — | Month of the first list of any theme |
 | `list_age_days` / `stale_months` | int | days / months | Age of the newest lists: days since they took effect, months since their list month |
 | `pctl_includes_backfill` | bool | — | `true` when a percentile's one-year history reaches back before a list took effect |
@@ -4250,8 +4251,8 @@ body = requests.get(f"{BASE_URL}/studio/market/twstock/sector/constituents/semic
 | `themes[].slug` | string | — | Theme id (used by the other theme endpoints) |
 | `themes[].name` | object | — | `{"zh", "en", "cn"}` |
 | `themes[].count` | int | stocks | Members in the current list (delisted stocks excluded) |
-| `themes[].snapshot_ym` | string | — | Month of the theme's current list |
-| `themes[].indexable` | bool | — | `true` when the theme has at least 5 members and its list is at most 90 days old |
+| `themes[].snapshot_ym` | string | — | Month the theme's current list shipped |
+| `themes[].indexable` | bool | — | `true` when the theme has at least 5 members and its list is at most 210 days old |
 | `themes[].returns` | object | % | `d1`, `d5`, `d10`, `d20`, `d60`, `ytd` returns of the theme index |
 | `themes[].returns_backfill` | object | — | Same keys, `true` when that return starts before the theme's first list took effect |
 | `themes[].foreign` / `trust` / `dealer` | float | TWD 100M (億) | Estimated net buy of the members on `date`; `null` until that day's flows publish |
@@ -4277,7 +4278,8 @@ body = requests.get(f"{BASE_URL}/studio/market/twstock/sector/constituents/semic
 body = requests.get(f"{BASE_URL}/studio/market/twstock/theme/overview", headers=headers,
                     params={"window": 20}, timeout=60).json()
 # Live capture 2026-11-06 (abridged with ...):
-# {"date": "2026-11-06", "list_ym": "2026-10", "first_ym": "2026-10", "list_age_days": 24, "stale_months": 1,
+# {"date": "2026-11-06", "list_ym": "2026-10", "published_at": "2026-10-14", "first_ym": "2026-10",
+#  "list_age_days": 24, "stale_months": 1,
 #  "pctl_includes_backfill": true,
 #  "summary": {"up": 0, "down": 6, "top": {"slug": "ai", "d20": -20.32},
 #              "bottom": {"slug": "pcb-abf-substrate", "d20": -38.51},
@@ -4297,8 +4299,9 @@ body = requests.get(f"{BASE_URL}/studio/market/twstock/theme/overview", headers=
 ```
 
 **Notes**
-- Themes are concept-stock lists Blave curates and publishes monthly (上市 + 上櫃), each with a
-  reason and public sources per stock (see `theme/constituents/<slug>`). Current slugs: `ai`,
+- Themes are concept-stock lists Blave curates and reviews every quarter (上市 + 上櫃), each with
+  a reason and public sources per stock (see `theme/constituents/<slug>`). Every review publishes
+  a new list, also when no member changes, so `published_at` is the date of the latest review. Current slugs: `ai`,
   `silicon-photonics-cpo`, `memory`, `pcb-abf-substrate`, `thermal-cooling`, `robotics`.
 - The theme index is equal-weight and dividend-adjusted (total return). Before a theme's first
   list took effect it is backfilled with that first list, so those returns carry hindsight —
@@ -4319,7 +4322,7 @@ body = requests.get(f"{BASE_URL}/studio/market/twstock/theme/overview", headers=
 | Access | API plan or Blave Agent plan |
 | Rate limit | 500 / 5 min per key + per IP |
 | Data from | Snapshot (current list) |
-| Update | Daily, after the close; lists monthly |
+| Update | Daily, after the close; lists reviewed quarterly |
 
 **Parameters**
 
@@ -4334,13 +4337,13 @@ body = requests.get(f"{BASE_URL}/studio/market/twstock/theme/overview", headers=
 | `date` | string | Trading day of the per-stock figures |
 | `slug`, `status` | string | Theme id, `active` |
 | `name` / `intro` | object | `{"zh", "en", "cn"}` theme name / one-paragraph description |
-| `snapshot_ym` | string | Month of the current list |
-| `published_at` / `effective_date` | string | Day the list was published / took effect |
+| `snapshot_ym` | string | Month the current list shipped |
+| `published_at` / `effective_date` | string | Day the list was published (its review date) / took effect |
 | `first_ym` | string | Month of the theme's first list |
 | `list_age_days` / `stale_months` | int | Days since the list took effect / months since its list month |
 | `count` | int | Members, delisted stocks excluded |
-| `indexable` | bool | `true` with at least 5 members and a list at most 90 days old |
-| `changes` | object | `{"added", "removed", "prev_ym"}`: stock ids added / removed against the previous list (`prev_ym` `null` for the first list) |
+| `indexable` | bool | `true` with at least 5 members and a list at most 210 days old |
+| `changes` | object | `{"added", "removed", "prev_ym"}`: stock ids added / removed against the list right before it, whose month is `prev_ym` (`null` for the first list); both arrays are empty when a review changed no member |
 | `related` | array | `[{"slug", "overlap"}]`: up to 3 other themes sharing members, most shared first |
 | `gated` | bool | Always `false` for API keys |
 | `stocks[].stock_id` / `name` | string | Code, name |
