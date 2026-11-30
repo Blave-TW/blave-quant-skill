@@ -93,30 +93,30 @@ moves lines (command in the comment under the table).
 | 4463 | `GET /studio/market/twstock/chip_breadth/<scope>` | Taiwan Stock |
 | 4539 | `GET /studio/market/twstock/chip_breadth/<scope>/<slug>` | Taiwan Stock |
 | 4622 | `POST /studio/market/twstock/screener/run` | Taiwan Stock |
-| 4766 | `GET /studio/market/twmarket/index/<index_id>` | Taiwan Market (大盤) |
-| 4809 | `GET /studio/market/twmarket/turnover` | Taiwan Market (大盤) |
-| 4852 | `GET /studio/market/twmarket/institutional` | Taiwan Market (大盤) |
-| 4896 | `GET /studio/market/twmarket/margin` | Taiwan Market (大盤) |
-| 4939 | `GET /studio/market/twmarket/margin_maintenance` | Taiwan Market (大盤) |
-| 4992 | `GET /studio/market/twmarket/dividend_points` | Taiwan Market (大盤) |
-| 5054 | `GET /studio/market/twfutures/ohlcv/<symbol>/<schema>` | Taiwan Futures & Options |
-| 5139 | `GET /studio/market/twfutures/ohlcv/symbols` | Taiwan Futures & Options |
-| 5167 | `GET /studio/market/twfutures/ohlcv/<symbol>/export/<year>` | Taiwan Futures & Options |
-| 5220 | `GET /studio/market/twfutures/bid_ask_vol/<symbol>` | Taiwan Futures & Options |
-| 5272 | `GET /studio/market/twfutures/daily/<futures_id>` | Taiwan Futures & Options |
-| 5327 | `GET /studio/market/twfutures/stock_futures/list` | Taiwan Futures & Options |
-| 5385 | `GET /studio/market/twfutures/stock_futures/liquidity_ranking` | Taiwan Futures & Options |
-| 5441 | `GET /studio/market/twfutures/stock_futures/batch/daily` | Taiwan Futures & Options |
-| 5481 | `GET /studio/market/twfutures/institutional/<futures_id>` | Taiwan Futures & Options |
-| 5538 | `GET /studio/market/twfutures/large_traders/<futures_id>` | Taiwan Futures & Options |
-| 5589 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>` | Taiwan Futures & Options |
-| 5664 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>/history` | Taiwan Futures & Options |
-| 5725 | `GET /studio/market/twfutures/option/institutional/<option_id>` | Taiwan Futures & Options |
-| 5762 | `GET /studio/market/twfutures/option/large_traders/<option_id>` | Taiwan Futures & Options |
-| 5800 | `GET /studio/market/twfutures/option/pcr` | Taiwan Futures & Options |
-| 5848 | `GET /studio/market/twfutures/carrying_cost/<identity>` | Taiwan Futures & Options |
-| 5949 | `GET /studio/market/db/ohlcv/<dataset>/<symbol>/<schema>` | Commodities |
-| 6010 | `GET /studio/market/anue/economic_calendar` | Macro |
+| 4773 | `GET /studio/market/twmarket/index/<index_id>` | Taiwan Market (大盤) |
+| 4816 | `GET /studio/market/twmarket/turnover` | Taiwan Market (大盤) |
+| 4859 | `GET /studio/market/twmarket/institutional` | Taiwan Market (大盤) |
+| 4903 | `GET /studio/market/twmarket/margin` | Taiwan Market (大盤) |
+| 4946 | `GET /studio/market/twmarket/margin_maintenance` | Taiwan Market (大盤) |
+| 4999 | `GET /studio/market/twmarket/dividend_points` | Taiwan Market (大盤) |
+| 5061 | `GET /studio/market/twfutures/ohlcv/<symbol>/<schema>` | Taiwan Futures & Options |
+| 5146 | `GET /studio/market/twfutures/ohlcv/symbols` | Taiwan Futures & Options |
+| 5174 | `GET /studio/market/twfutures/ohlcv/<symbol>/export/<year>` | Taiwan Futures & Options |
+| 5227 | `GET /studio/market/twfutures/bid_ask_vol/<symbol>` | Taiwan Futures & Options |
+| 5279 | `GET /studio/market/twfutures/daily/<futures_id>` | Taiwan Futures & Options |
+| 5334 | `GET /studio/market/twfutures/stock_futures/list` | Taiwan Futures & Options |
+| 5392 | `GET /studio/market/twfutures/stock_futures/liquidity_ranking` | Taiwan Futures & Options |
+| 5448 | `GET /studio/market/twfutures/stock_futures/batch/daily` | Taiwan Futures & Options |
+| 5488 | `GET /studio/market/twfutures/institutional/<futures_id>` | Taiwan Futures & Options |
+| 5545 | `GET /studio/market/twfutures/large_traders/<futures_id>` | Taiwan Futures & Options |
+| 5596 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>` | Taiwan Futures & Options |
+| 5671 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>/history` | Taiwan Futures & Options |
+| 5732 | `GET /studio/market/twfutures/option/institutional/<option_id>` | Taiwan Futures & Options |
+| 5769 | `GET /studio/market/twfutures/option/large_traders/<option_id>` | Taiwan Futures & Options |
+| 5807 | `GET /studio/market/twfutures/option/pcr` | Taiwan Futures & Options |
+| 5855 | `GET /studio/market/twfutures/carrying_cost/<identity>` | Taiwan Futures & Options |
+| 5956 | `GET /studio/market/db/ohlcv/<dataset>/<symbol>/<schema>` | Commodities |
+| 6017 | `GET /studio/market/anue/economic_calendar` | Macro |
 <!-- index:end -->
 <!-- regenerate (from the repo root): python3 - <<'EOF'
 import re
@@ -4663,7 +4663,14 @@ Numeric indicators (also the numeric columns of every row):
 | `roe_ttm` | % | Trailing four-quarter net income ÷ average equity |
 | `gross_margin_q` / `operating_margin_q` | % | Latest quarter; not reported by financials |
 | `eps_ttm` | TWD | Sum of the last four quarters |
+| `fcf_ttm` | TWD 100M (億) | Trailing four-quarter operating cash flow minus capex |
 | `rev_yoy` | % | Latest reported month's revenue vs the same month a year earlier |
+| `eps_yoy_q` | % | Latest quarter's EPS vs the same quarter a year earlier; `null` when that base is 0 |
+| `eps_yoy_std_8q` | % | Sample standard deviation (n − 1) of `eps_yoy_q` over the 8 consecutive quarters ending at `fin_quarter`; lower = steadier. `null` if any of the 8 is missing. Not clipped: a base quarter near 0 makes it large |
+| `debt_to_equity` | × | Total liabilities ÷ equity, latest quarter; `null` when equity ≤ 0 |
+| `debt_ratio` | % | Total liabilities ÷ total assets, latest quarter |
+| `current_ratio` | % | Current assets ÷ current liabilities, latest quarter; `null` for banks and insurers |
+| `interest_coverage_ttm` | × | Trailing four quarters: (pre-tax income + interest expense) ÷ interest expense; `null` without interest expense |
 | `market_cap` | TWD 100M (億) | Close × shares outstanding |
 | `turnover_20d` | TWD 100M (億) | Average daily traded value over the last 20 trading days |
 | `close` | TWD | Latest close |
