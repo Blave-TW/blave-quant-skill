@@ -4669,7 +4669,7 @@ Numeric indicators (also the numeric columns of every row):
 | `eps_yoy_std_8q` | % | Sample standard deviation (n − 1) of `eps_yoy_q` over the 8 consecutive quarters ending at `fin_quarter`; lower = steadier. `null` if any of the 8 is missing. Not clipped: a base quarter near 0 makes it large |
 | `debt_to_equity` | × | Total liabilities ÷ equity, latest quarter; `null` when equity ≤ 0 |
 | `debt_ratio` | % | Total liabilities ÷ total assets, latest quarter |
-| `current_ratio` | % | Current assets ÷ current liabilities, latest quarter; `null` for banks and insurers |
+| `current_ratio` | % | Current assets ÷ current liabilities, latest quarter; `null` for most financials (banks, insurers, financial holding companies) |
 | `interest_coverage_ttm` | × | Trailing four quarters: (pre-tax income + interest expense) ÷ interest expense; `null` without interest expense |
 | `market_cap` | TWD 100M (億) | Close × shares outstanding |
 | `turnover_20d` | TWD 100M (億) | Average daily traded value over the last 20 trading days |
