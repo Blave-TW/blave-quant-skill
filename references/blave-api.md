@@ -2236,7 +2236,7 @@ print(data["windows"]["24h"]["net"], "line covers:", data["series"]["exchanges"]
 
 | | |
 |---|---|
-| Name | 現貨與永續 CVD Spot vs Perpetual CVD |
+| Name | CVD 現貨與永續 Spot vs Perpetual CVD |
 | Group | Crypto › Raw data › CVD |
 | Access | API plan or Blave Agent plan |
 | Rate limit | 200 / hour per key, plus the shared 500 / 5 min per key + per IP |
