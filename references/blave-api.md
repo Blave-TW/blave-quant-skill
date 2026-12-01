@@ -46,78 +46,78 @@ moves lines (command in the comment under the table).
 | 1573 | `GET /liquidation/get_exchanges` | Crypto |
 | 1657 | `GET /long_short_ratio/get_table` | Crypto |
 | 1754 | `GET /long_short_ratio/get_coin` | Crypto |
-| 1837 | `GET /oi_imbalance/get_table` | Crypto |
-| 1927 | `GET /oi_imbalance/get_coin` | Crypto |
-| 1997 | `GET /oi_imbalance/get_history` | Crypto |
-| 2090 | `GET /taker_intensity/get_cvd_table` | Crypto |
-| 2169 | `GET /taker_intensity/get_cvd_coin` | Crypto |
-| 2234 | `GET /taker_intensity/get_cvd_spot_perp` | Crypto |
-| 2328 | `GET /cme_cot/get_latest` | Crypto |
-| 2387 | `GET /cme_cot/get_history` | Crypto |
-| 2494 | `GET /studio/market/twstock/list` | Taiwan Stock |
-| 2537 | `GET /studio/market/twstock/info/<stock_id>` | Taiwan Stock |
-| 2575 | `GET /studio/market/twstock/price/<stock_id>` | Taiwan Stock |
-| 2639 | `GET /studio/market/twstock/price_adj/<stock_id>` | Taiwan Stock |
-| 2673 | `GET /studio/market/twstock/quote/<stock_id>` | Taiwan Stock |
-| 2734 | `GET /studio/market/twstock/quote` | Taiwan Stock |
-| 2776 | `GET /studio/market/twstock/quote/all` | Taiwan Stock |
-| 2808 | `GET /studio/market/twstock/minute/ohlcv/<stock_id>/<schema>` | Taiwan Stock |
-| 2871 | `GET /studio/market/twstock/minute/ohlcv/symbols` | Taiwan Stock |
-| 2897 | `GET /studio/market/twstock/kbar/<stock_id>` | Taiwan Stock |
-| 2950 | `GET /studio/market/twstock/market_value/<stock_id>` | Taiwan Stock |
-| 2985 | `GET /studio/market/twstock/market_value/all` | Taiwan Stock |
-| 3065 | `GET /studio/market/twstock/per/<stock_id>` | Taiwan Stock |
-| 3112 | `GET /studio/market/twstock/financials/<stock_id>` | Taiwan Stock |
-| 3160 | `GET /studio/market/twstock/balance_sheet/<stock_id>` | Taiwan Stock |
-| 3193 | `GET /studio/market/twstock/cashflow/<stock_id>` | Taiwan Stock |
-| 3248 | `GET /studio/market/twstock/monthly_revenue/<stock_id>` | Taiwan Stock |
-| 3300 | `GET /studio/market/twstock/ratios/<stock_id>` | Taiwan Stock |
-| 3389 | `GET /studio/market/twstock/dividend/<stock_id>` | Taiwan Stock |
-| 3453 | `GET /studio/market/twstock/news/<stock_id>` | Taiwan Stock |
-| 3504 | `GET /studio/market/twstock/institutional/<stock_id>` | Taiwan Stock |
-| 3559 | `GET /studio/market/twstock/margin/<stock_id>` | Taiwan Stock |
-| 3614 | `GET /studio/market/twstock/shareholding/<stock_id>` | Taiwan Stock |
-| 3659 | `GET /studio/market/twstock/foreign_shareholding/<stock_id>` | Taiwan Stock |
-| 3707 | `GET /studio/market/twstock/gov_bank/<stock_id>` | Taiwan Stock |
-| 3754 | `GET /studio/market/twstock/lending/<stock_id>` | Taiwan Stock |
-| 3799 | `GET /studio/market/twstock/broker/search` | Taiwan Stock |
-| 3835 | `GET /studio/market/twstock/broker/stock/<stock_id>` | Taiwan Stock |
-| 3890 | `GET /studio/market/twstock/broker/trader/<trader_id>` | Taiwan Stock |
-| 3927 | `GET /studio/market/twstock/alerts` | Taiwan Stock |
-| 4035 | `GET /studio/market/twstock/batch/<data_type>` | Taiwan Stock |
-| 4095 | `GET /studio/market/twstock/sector/overview` | Taiwan Stock |
-| 4207 | `GET /studio/market/twstock/sector/breadth` | Taiwan Stock |
-| 4258 | `GET /studio/market/twstock/sector/constituents/<slug>` | Taiwan Stock |
-| 4319 | `GET /studio/market/twstock/theme/overview` | Taiwan Stock |
-| 4414 | `GET /studio/market/twstock/theme/constituents/<slug>` | Taiwan Stock |
-| 4500 | `GET /studio/market/twstock/theme/<slug>/index` | Taiwan Stock |
-| 4564 | `GET /studio/market/twstock/chip_breadth/<scope>` | Taiwan Stock |
-| 4640 | `GET /studio/market/twstock/chip_breadth/<scope>/<slug>` | Taiwan Stock |
-| 4723 | `POST /studio/market/twstock/screener/run` | Taiwan Stock |
-| 4874 | `GET /studio/market/twmarket/index/<index_id>` | Taiwan Market (大盤) |
-| 4917 | `GET /studio/market/twmarket/turnover` | Taiwan Market (大盤) |
-| 4960 | `GET /studio/market/twmarket/institutional` | Taiwan Market (大盤) |
-| 5004 | `GET /studio/market/twmarket/margin` | Taiwan Market (大盤) |
-| 5047 | `GET /studio/market/twmarket/margin_maintenance` | Taiwan Market (大盤) |
-| 5101 | `GET /studio/market/twmarket/dividend_points` | Taiwan Market (大盤) |
-| 5163 | `GET /studio/market/twfutures/ohlcv/<symbol>/<schema>` | Taiwan Futures & Options |
-| 5248 | `GET /studio/market/twfutures/ohlcv/symbols` | Taiwan Futures & Options |
-| 5276 | `GET /studio/market/twfutures/ohlcv/<symbol>/export/<year>` | Taiwan Futures & Options |
-| 5329 | `GET /studio/market/twfutures/bid_ask_vol/<symbol>` | Taiwan Futures & Options |
-| 5381 | `GET /studio/market/twfutures/daily/<futures_id>` | Taiwan Futures & Options |
-| 5436 | `GET /studio/market/twfutures/stock_futures/list` | Taiwan Futures & Options |
-| 5494 | `GET /studio/market/twfutures/stock_futures/liquidity_ranking` | Taiwan Futures & Options |
-| 5550 | `GET /studio/market/twfutures/stock_futures/batch/daily` | Taiwan Futures & Options |
-| 5590 | `GET /studio/market/twfutures/institutional/<futures_id>` | Taiwan Futures & Options |
-| 5647 | `GET /studio/market/twfutures/large_traders/<futures_id>` | Taiwan Futures & Options |
-| 5698 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>` | Taiwan Futures & Options |
-| 5773 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>/history` | Taiwan Futures & Options |
-| 5834 | `GET /studio/market/twfutures/option/institutional/<option_id>` | Taiwan Futures & Options |
-| 5871 | `GET /studio/market/twfutures/option/large_traders/<option_id>` | Taiwan Futures & Options |
-| 5909 | `GET /studio/market/twfutures/option/pcr` | Taiwan Futures & Options |
-| 5957 | `GET /studio/market/twfutures/carrying_cost/<identity>` | Taiwan Futures & Options |
-| 6058 | `GET /studio/market/db/ohlcv/<dataset>/<symbol>/<schema>` | Commodities |
-| 6119 | `GET /studio/market/anue/economic_calendar` | Macro |
+| 1838 | `GET /oi_imbalance/get_table` | Crypto |
+| 1928 | `GET /oi_imbalance/get_coin` | Crypto |
+| 1998 | `GET /oi_imbalance/get_history` | Crypto |
+| 2091 | `GET /taker_intensity/get_cvd_table` | Crypto |
+| 2170 | `GET /taker_intensity/get_cvd_coin` | Crypto |
+| 2235 | `GET /taker_intensity/get_cvd_spot_perp` | Crypto |
+| 2332 | `GET /cme_cot/get_latest` | Crypto |
+| 2391 | `GET /cme_cot/get_history` | Crypto |
+| 2498 | `GET /studio/market/twstock/list` | Taiwan Stock |
+| 2541 | `GET /studio/market/twstock/info/<stock_id>` | Taiwan Stock |
+| 2579 | `GET /studio/market/twstock/price/<stock_id>` | Taiwan Stock |
+| 2643 | `GET /studio/market/twstock/price_adj/<stock_id>` | Taiwan Stock |
+| 2677 | `GET /studio/market/twstock/quote/<stock_id>` | Taiwan Stock |
+| 2738 | `GET /studio/market/twstock/quote` | Taiwan Stock |
+| 2780 | `GET /studio/market/twstock/quote/all` | Taiwan Stock |
+| 2812 | `GET /studio/market/twstock/minute/ohlcv/<stock_id>/<schema>` | Taiwan Stock |
+| 2875 | `GET /studio/market/twstock/minute/ohlcv/symbols` | Taiwan Stock |
+| 2901 | `GET /studio/market/twstock/kbar/<stock_id>` | Taiwan Stock |
+| 2954 | `GET /studio/market/twstock/market_value/<stock_id>` | Taiwan Stock |
+| 2989 | `GET /studio/market/twstock/market_value/all` | Taiwan Stock |
+| 3069 | `GET /studio/market/twstock/per/<stock_id>` | Taiwan Stock |
+| 3116 | `GET /studio/market/twstock/financials/<stock_id>` | Taiwan Stock |
+| 3164 | `GET /studio/market/twstock/balance_sheet/<stock_id>` | Taiwan Stock |
+| 3197 | `GET /studio/market/twstock/cashflow/<stock_id>` | Taiwan Stock |
+| 3252 | `GET /studio/market/twstock/monthly_revenue/<stock_id>` | Taiwan Stock |
+| 3304 | `GET /studio/market/twstock/ratios/<stock_id>` | Taiwan Stock |
+| 3393 | `GET /studio/market/twstock/dividend/<stock_id>` | Taiwan Stock |
+| 3457 | `GET /studio/market/twstock/news/<stock_id>` | Taiwan Stock |
+| 3508 | `GET /studio/market/twstock/institutional/<stock_id>` | Taiwan Stock |
+| 3563 | `GET /studio/market/twstock/margin/<stock_id>` | Taiwan Stock |
+| 3618 | `GET /studio/market/twstock/shareholding/<stock_id>` | Taiwan Stock |
+| 3663 | `GET /studio/market/twstock/foreign_shareholding/<stock_id>` | Taiwan Stock |
+| 3711 | `GET /studio/market/twstock/gov_bank/<stock_id>` | Taiwan Stock |
+| 3758 | `GET /studio/market/twstock/lending/<stock_id>` | Taiwan Stock |
+| 3803 | `GET /studio/market/twstock/broker/search` | Taiwan Stock |
+| 3839 | `GET /studio/market/twstock/broker/stock/<stock_id>` | Taiwan Stock |
+| 3894 | `GET /studio/market/twstock/broker/trader/<trader_id>` | Taiwan Stock |
+| 3931 | `GET /studio/market/twstock/alerts` | Taiwan Stock |
+| 4039 | `GET /studio/market/twstock/batch/<data_type>` | Taiwan Stock |
+| 4099 | `GET /studio/market/twstock/sector/overview` | Taiwan Stock |
+| 4211 | `GET /studio/market/twstock/sector/breadth` | Taiwan Stock |
+| 4262 | `GET /studio/market/twstock/sector/constituents/<slug>` | Taiwan Stock |
+| 4323 | `GET /studio/market/twstock/theme/overview` | Taiwan Stock |
+| 4418 | `GET /studio/market/twstock/theme/constituents/<slug>` | Taiwan Stock |
+| 4504 | `GET /studio/market/twstock/theme/<slug>/index` | Taiwan Stock |
+| 4568 | `GET /studio/market/twstock/chip_breadth/<scope>` | Taiwan Stock |
+| 4644 | `GET /studio/market/twstock/chip_breadth/<scope>/<slug>` | Taiwan Stock |
+| 4727 | `POST /studio/market/twstock/screener/run` | Taiwan Stock |
+| 4878 | `GET /studio/market/twmarket/index/<index_id>` | Taiwan Market (大盤) |
+| 4921 | `GET /studio/market/twmarket/turnover` | Taiwan Market (大盤) |
+| 4964 | `GET /studio/market/twmarket/institutional` | Taiwan Market (大盤) |
+| 5008 | `GET /studio/market/twmarket/margin` | Taiwan Market (大盤) |
+| 5051 | `GET /studio/market/twmarket/margin_maintenance` | Taiwan Market (大盤) |
+| 5105 | `GET /studio/market/twmarket/dividend_points` | Taiwan Market (大盤) |
+| 5167 | `GET /studio/market/twfutures/ohlcv/<symbol>/<schema>` | Taiwan Futures & Options |
+| 5252 | `GET /studio/market/twfutures/ohlcv/symbols` | Taiwan Futures & Options |
+| 5280 | `GET /studio/market/twfutures/ohlcv/<symbol>/export/<year>` | Taiwan Futures & Options |
+| 5333 | `GET /studio/market/twfutures/bid_ask_vol/<symbol>` | Taiwan Futures & Options |
+| 5385 | `GET /studio/market/twfutures/daily/<futures_id>` | Taiwan Futures & Options |
+| 5440 | `GET /studio/market/twfutures/stock_futures/list` | Taiwan Futures & Options |
+| 5498 | `GET /studio/market/twfutures/stock_futures/liquidity_ranking` | Taiwan Futures & Options |
+| 5554 | `GET /studio/market/twfutures/stock_futures/batch/daily` | Taiwan Futures & Options |
+| 5594 | `GET /studio/market/twfutures/institutional/<futures_id>` | Taiwan Futures & Options |
+| 5651 | `GET /studio/market/twfutures/large_traders/<futures_id>` | Taiwan Futures & Options |
+| 5702 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>` | Taiwan Futures & Options |
+| 5777 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>/history` | Taiwan Futures & Options |
+| 5838 | `GET /studio/market/twfutures/option/institutional/<option_id>` | Taiwan Futures & Options |
+| 5875 | `GET /studio/market/twfutures/option/large_traders/<option_id>` | Taiwan Futures & Options |
+| 5913 | `GET /studio/market/twfutures/option/pcr` | Taiwan Futures & Options |
+| 5961 | `GET /studio/market/twfutures/carrying_cost/<identity>` | Taiwan Futures & Options |
+| 6062 | `GET /studio/market/db/ohlcv/<dataset>/<symbol>/<schema>` | Commodities |
+| 6123 | `GET /studio/market/anue/economic_calendar` | Macro |
 <!-- index:end -->
 <!-- regenerate (from the repo root): python3 - <<'EOF'
 import re
@@ -1824,9 +1824,10 @@ if latest is not None:
   `latest` moves in between. For every coin's latest value, call `/long_short_ratio/get_table`
   once instead of looping `get_coin` over coins. Every call with your key counts, including ones that
   come back `404` — drop symbols that 404 rather than retrying them.
-- **About the "anonymous studio twin" in every capture on this page's raw-data endpoints:** the
+- **About the "anonymous studio twin" in the captures on this page's raw-data endpoints** (the
+  ones whose capture line says so): the
   studio pages (`/studio/charts/...`) serve the same payload from the same builder without a key,
-  which is where these examples were taken. They are not a substitute for the API-key endpoints:
+  which is where those examples were taken. They are not a substitute for the API-key endpoints:
   the tables are cut to 30 coins (`full: false`), and a coin outside the studio whitelist answers
   `403 {"error_code": "ERR001", ..., "anon_whitelist": [...]}` instead of data. The API-key
   endpoints documented here have no whitelist and no row cut.
@@ -2312,7 +2313,10 @@ if data["has_spot"]:
   compare their levels.
 - The share is a rolling sum, not a cumulative line: each point already covers the whole window
   ending there, so neighbouring points overlap. Compare `spot_pct` with `perp_pct` at the same
-  `t`, or either one with its own `median`.
+  `t`, or the latest value of either one with its own `median`.
+- `median` covers the whole history up to now, so it is for reading the current value only.
+  Used as a threshold in a backtest it is look-ahead — derive a backtest threshold from past
+  data (a rolling or expanding median of the series, or a fixed number).
 - Missing bars are never filled: a window short of bars is `null`, because a filled zero would
   pull the share toward 0. Spot and perpetual are judged separately, so one can be `null`
   while the other has a value.
