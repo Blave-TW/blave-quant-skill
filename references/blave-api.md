@@ -14,109 +14,110 @@ moves lines (command in the comment under the table).
 <!-- index:start -->
 | Line | Endpoint | Category |
 |:-|:-|:-|
-| 259 | `GET /price` | Crypto |
-| 306 | `GET /alpha_table` | Crypto |
-| 364 | `GET /kline` | Crypto |
-| 445 | `GET /market_direction/get_alpha` | Crypto |
-| 492 | `GET /screener/get_saved_conditions` | Crypto |
-| 533 | `GET /screener/get_saved_condition_result` | Crypto |
-| 582 | `GET /holder_concentration/get_symbols` | Crypto |
-| 610 | `GET /holder_concentration/get_alpha` | Crypto |
-| 661 | `GET /funding_rate/get_alpha` | Crypto |
-| 716 | `GET /market_sentiment/get_symbols` | Crypto |
-| 744 | `GET /market_sentiment/get_alpha` | Crypto |
-| 790 | `GET /capital_shortage/get_alpha` | Crypto |
-| 835 | `GET /sector_rotation/get_history_data` | Crypto |
-| 880 | `GET /sector_rotation/get_overview_data` | Crypto |
-| 917 | `GET /oi_imbalance/get_overview_data` | Crypto |
-| 958 | `GET /whale_hunter/get_symbols` | Crypto |
-| 986 | `GET /whale_hunter/get_alpha` | Crypto |
-| 1038 | `GET /taker_intensity/get_symbols` | Crypto |
-| 1066 | `GET /taker_intensity/get_alpha` | Crypto |
-| 1113 | `GET /unusual_movement/get_symbols` | Crypto |
-| 1141 | `GET /unusual_movement/get_alpha` | Crypto |
-| 1190 | `GET /squeeze_momentum/get_symbols` | Crypto |
-| 1218 | `GET /squeeze_momentum/get_alpha` | Crypto |
-| 1269 | `GET /blave_top_trader/get_exposure` | Crypto |
-| 1316 | `GET /liquidation/get_symbols` | Crypto |
-| 1344 | `GET /liquidation/get_alpha` | Crypto |
-| 1394 | `GET /liquidation/get_map` | Crypto |
-| 1439 | `GET /liquidation/get_map_change` | Crypto |
-| 1483 | `GET /liquidation/get_coin` | Crypto |
-| 1572 | `GET /liquidation/get_exchanges` | Crypto |
-| 1656 | `GET /long_short_ratio/get_table` | Crypto |
-| 1753 | `GET /long_short_ratio/get_coin` | Crypto |
-| 1836 | `GET /oi_imbalance/get_table` | Crypto |
-| 1926 | `GET /oi_imbalance/get_coin` | Crypto |
-| 1996 | `GET /oi_imbalance/get_history` | Crypto |
-| 2089 | `GET /taker_intensity/get_cvd_table` | Crypto |
-| 2167 | `GET /taker_intensity/get_cvd_coin` | Crypto |
-| 2230 | `GET /cme_cot/get_latest` | Crypto |
-| 2289 | `GET /cme_cot/get_history` | Crypto |
-| 2396 | `GET /studio/market/twstock/list` | Taiwan Stock |
-| 2439 | `GET /studio/market/twstock/info/<stock_id>` | Taiwan Stock |
-| 2477 | `GET /studio/market/twstock/price/<stock_id>` | Taiwan Stock |
-| 2541 | `GET /studio/market/twstock/price_adj/<stock_id>` | Taiwan Stock |
-| 2575 | `GET /studio/market/twstock/quote/<stock_id>` | Taiwan Stock |
-| 2636 | `GET /studio/market/twstock/quote` | Taiwan Stock |
-| 2678 | `GET /studio/market/twstock/quote/all` | Taiwan Stock |
-| 2710 | `GET /studio/market/twstock/minute/ohlcv/<stock_id>/<schema>` | Taiwan Stock |
-| 2773 | `GET /studio/market/twstock/minute/ohlcv/symbols` | Taiwan Stock |
-| 2799 | `GET /studio/market/twstock/kbar/<stock_id>` | Taiwan Stock |
-| 2852 | `GET /studio/market/twstock/market_value/<stock_id>` | Taiwan Stock |
-| 2887 | `GET /studio/market/twstock/market_value/all` | Taiwan Stock |
-| 2967 | `GET /studio/market/twstock/per/<stock_id>` | Taiwan Stock |
-| 3014 | `GET /studio/market/twstock/financials/<stock_id>` | Taiwan Stock |
-| 3062 | `GET /studio/market/twstock/balance_sheet/<stock_id>` | Taiwan Stock |
-| 3095 | `GET /studio/market/twstock/cashflow/<stock_id>` | Taiwan Stock |
-| 3150 | `GET /studio/market/twstock/monthly_revenue/<stock_id>` | Taiwan Stock |
-| 3202 | `GET /studio/market/twstock/ratios/<stock_id>` | Taiwan Stock |
-| 3291 | `GET /studio/market/twstock/dividend/<stock_id>` | Taiwan Stock |
-| 3355 | `GET /studio/market/twstock/news/<stock_id>` | Taiwan Stock |
-| 3406 | `GET /studio/market/twstock/institutional/<stock_id>` | Taiwan Stock |
-| 3461 | `GET /studio/market/twstock/margin/<stock_id>` | Taiwan Stock |
-| 3516 | `GET /studio/market/twstock/shareholding/<stock_id>` | Taiwan Stock |
-| 3561 | `GET /studio/market/twstock/foreign_shareholding/<stock_id>` | Taiwan Stock |
-| 3609 | `GET /studio/market/twstock/gov_bank/<stock_id>` | Taiwan Stock |
-| 3656 | `GET /studio/market/twstock/lending/<stock_id>` | Taiwan Stock |
-| 3701 | `GET /studio/market/twstock/broker/search` | Taiwan Stock |
-| 3737 | `GET /studio/market/twstock/broker/stock/<stock_id>` | Taiwan Stock |
-| 3792 | `GET /studio/market/twstock/broker/trader/<trader_id>` | Taiwan Stock |
-| 3829 | `GET /studio/market/twstock/alerts` | Taiwan Stock |
-| 3937 | `GET /studio/market/twstock/batch/<data_type>` | Taiwan Stock |
-| 3997 | `GET /studio/market/twstock/sector/overview` | Taiwan Stock |
-| 4109 | `GET /studio/market/twstock/sector/breadth` | Taiwan Stock |
-| 4160 | `GET /studio/market/twstock/sector/constituents/<slug>` | Taiwan Stock |
-| 4221 | `GET /studio/market/twstock/theme/overview` | Taiwan Stock |
-| 4316 | `GET /studio/market/twstock/theme/constituents/<slug>` | Taiwan Stock |
-| 4402 | `GET /studio/market/twstock/theme/<slug>/index` | Taiwan Stock |
-| 4466 | `GET /studio/market/twstock/chip_breadth/<scope>` | Taiwan Stock |
-| 4542 | `GET /studio/market/twstock/chip_breadth/<scope>/<slug>` | Taiwan Stock |
-| 4625 | `POST /studio/market/twstock/screener/run` | Taiwan Stock |
-| 4776 | `GET /studio/market/twmarket/index/<index_id>` | Taiwan Market (大盤) |
-| 4819 | `GET /studio/market/twmarket/turnover` | Taiwan Market (大盤) |
-| 4862 | `GET /studio/market/twmarket/institutional` | Taiwan Market (大盤) |
-| 4906 | `GET /studio/market/twmarket/margin` | Taiwan Market (大盤) |
-| 4949 | `GET /studio/market/twmarket/margin_maintenance` | Taiwan Market (大盤) |
-| 5003 | `GET /studio/market/twmarket/dividend_points` | Taiwan Market (大盤) |
-| 5065 | `GET /studio/market/twfutures/ohlcv/<symbol>/<schema>` | Taiwan Futures & Options |
-| 5150 | `GET /studio/market/twfutures/ohlcv/symbols` | Taiwan Futures & Options |
-| 5178 | `GET /studio/market/twfutures/ohlcv/<symbol>/export/<year>` | Taiwan Futures & Options |
-| 5231 | `GET /studio/market/twfutures/bid_ask_vol/<symbol>` | Taiwan Futures & Options |
-| 5283 | `GET /studio/market/twfutures/daily/<futures_id>` | Taiwan Futures & Options |
-| 5338 | `GET /studio/market/twfutures/stock_futures/list` | Taiwan Futures & Options |
-| 5396 | `GET /studio/market/twfutures/stock_futures/liquidity_ranking` | Taiwan Futures & Options |
-| 5452 | `GET /studio/market/twfutures/stock_futures/batch/daily` | Taiwan Futures & Options |
-| 5492 | `GET /studio/market/twfutures/institutional/<futures_id>` | Taiwan Futures & Options |
-| 5549 | `GET /studio/market/twfutures/large_traders/<futures_id>` | Taiwan Futures & Options |
-| 5600 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>` | Taiwan Futures & Options |
-| 5675 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>/history` | Taiwan Futures & Options |
-| 5736 | `GET /studio/market/twfutures/option/institutional/<option_id>` | Taiwan Futures & Options |
-| 5773 | `GET /studio/market/twfutures/option/large_traders/<option_id>` | Taiwan Futures & Options |
-| 5811 | `GET /studio/market/twfutures/option/pcr` | Taiwan Futures & Options |
-| 5859 | `GET /studio/market/twfutures/carrying_cost/<identity>` | Taiwan Futures & Options |
-| 5960 | `GET /studio/market/db/ohlcv/<dataset>/<symbol>/<schema>` | Commodities |
-| 6021 | `GET /studio/market/anue/economic_calendar` | Macro |
+| 260 | `GET /price` | Crypto |
+| 307 | `GET /alpha_table` | Crypto |
+| 365 | `GET /kline` | Crypto |
+| 446 | `GET /market_direction/get_alpha` | Crypto |
+| 493 | `GET /screener/get_saved_conditions` | Crypto |
+| 534 | `GET /screener/get_saved_condition_result` | Crypto |
+| 583 | `GET /holder_concentration/get_symbols` | Crypto |
+| 611 | `GET /holder_concentration/get_alpha` | Crypto |
+| 662 | `GET /funding_rate/get_alpha` | Crypto |
+| 717 | `GET /market_sentiment/get_symbols` | Crypto |
+| 745 | `GET /market_sentiment/get_alpha` | Crypto |
+| 791 | `GET /capital_shortage/get_alpha` | Crypto |
+| 836 | `GET /sector_rotation/get_history_data` | Crypto |
+| 881 | `GET /sector_rotation/get_overview_data` | Crypto |
+| 918 | `GET /oi_imbalance/get_overview_data` | Crypto |
+| 959 | `GET /whale_hunter/get_symbols` | Crypto |
+| 987 | `GET /whale_hunter/get_alpha` | Crypto |
+| 1039 | `GET /taker_intensity/get_symbols` | Crypto |
+| 1067 | `GET /taker_intensity/get_alpha` | Crypto |
+| 1114 | `GET /unusual_movement/get_symbols` | Crypto |
+| 1142 | `GET /unusual_movement/get_alpha` | Crypto |
+| 1191 | `GET /squeeze_momentum/get_symbols` | Crypto |
+| 1219 | `GET /squeeze_momentum/get_alpha` | Crypto |
+| 1270 | `GET /blave_top_trader/get_exposure` | Crypto |
+| 1317 | `GET /liquidation/get_symbols` | Crypto |
+| 1345 | `GET /liquidation/get_alpha` | Crypto |
+| 1395 | `GET /liquidation/get_map` | Crypto |
+| 1440 | `GET /liquidation/get_map_change` | Crypto |
+| 1484 | `GET /liquidation/get_coin` | Crypto |
+| 1573 | `GET /liquidation/get_exchanges` | Crypto |
+| 1657 | `GET /long_short_ratio/get_table` | Crypto |
+| 1754 | `GET /long_short_ratio/get_coin` | Crypto |
+| 1837 | `GET /oi_imbalance/get_table` | Crypto |
+| 1927 | `GET /oi_imbalance/get_coin` | Crypto |
+| 1997 | `GET /oi_imbalance/get_history` | Crypto |
+| 2090 | `GET /taker_intensity/get_cvd_table` | Crypto |
+| 2169 | `GET /taker_intensity/get_cvd_coin` | Crypto |
+| 2234 | `GET /taker_intensity/get_cvd_spot_perp` | Crypto |
+| 2328 | `GET /cme_cot/get_latest` | Crypto |
+| 2387 | `GET /cme_cot/get_history` | Crypto |
+| 2494 | `GET /studio/market/twstock/list` | Taiwan Stock |
+| 2537 | `GET /studio/market/twstock/info/<stock_id>` | Taiwan Stock |
+| 2575 | `GET /studio/market/twstock/price/<stock_id>` | Taiwan Stock |
+| 2639 | `GET /studio/market/twstock/price_adj/<stock_id>` | Taiwan Stock |
+| 2673 | `GET /studio/market/twstock/quote/<stock_id>` | Taiwan Stock |
+| 2734 | `GET /studio/market/twstock/quote` | Taiwan Stock |
+| 2776 | `GET /studio/market/twstock/quote/all` | Taiwan Stock |
+| 2808 | `GET /studio/market/twstock/minute/ohlcv/<stock_id>/<schema>` | Taiwan Stock |
+| 2871 | `GET /studio/market/twstock/minute/ohlcv/symbols` | Taiwan Stock |
+| 2897 | `GET /studio/market/twstock/kbar/<stock_id>` | Taiwan Stock |
+| 2950 | `GET /studio/market/twstock/market_value/<stock_id>` | Taiwan Stock |
+| 2985 | `GET /studio/market/twstock/market_value/all` | Taiwan Stock |
+| 3065 | `GET /studio/market/twstock/per/<stock_id>` | Taiwan Stock |
+| 3112 | `GET /studio/market/twstock/financials/<stock_id>` | Taiwan Stock |
+| 3160 | `GET /studio/market/twstock/balance_sheet/<stock_id>` | Taiwan Stock |
+| 3193 | `GET /studio/market/twstock/cashflow/<stock_id>` | Taiwan Stock |
+| 3248 | `GET /studio/market/twstock/monthly_revenue/<stock_id>` | Taiwan Stock |
+| 3300 | `GET /studio/market/twstock/ratios/<stock_id>` | Taiwan Stock |
+| 3389 | `GET /studio/market/twstock/dividend/<stock_id>` | Taiwan Stock |
+| 3453 | `GET /studio/market/twstock/news/<stock_id>` | Taiwan Stock |
+| 3504 | `GET /studio/market/twstock/institutional/<stock_id>` | Taiwan Stock |
+| 3559 | `GET /studio/market/twstock/margin/<stock_id>` | Taiwan Stock |
+| 3614 | `GET /studio/market/twstock/shareholding/<stock_id>` | Taiwan Stock |
+| 3659 | `GET /studio/market/twstock/foreign_shareholding/<stock_id>` | Taiwan Stock |
+| 3707 | `GET /studio/market/twstock/gov_bank/<stock_id>` | Taiwan Stock |
+| 3754 | `GET /studio/market/twstock/lending/<stock_id>` | Taiwan Stock |
+| 3799 | `GET /studio/market/twstock/broker/search` | Taiwan Stock |
+| 3835 | `GET /studio/market/twstock/broker/stock/<stock_id>` | Taiwan Stock |
+| 3890 | `GET /studio/market/twstock/broker/trader/<trader_id>` | Taiwan Stock |
+| 3927 | `GET /studio/market/twstock/alerts` | Taiwan Stock |
+| 4035 | `GET /studio/market/twstock/batch/<data_type>` | Taiwan Stock |
+| 4095 | `GET /studio/market/twstock/sector/overview` | Taiwan Stock |
+| 4207 | `GET /studio/market/twstock/sector/breadth` | Taiwan Stock |
+| 4258 | `GET /studio/market/twstock/sector/constituents/<slug>` | Taiwan Stock |
+| 4319 | `GET /studio/market/twstock/theme/overview` | Taiwan Stock |
+| 4414 | `GET /studio/market/twstock/theme/constituents/<slug>` | Taiwan Stock |
+| 4500 | `GET /studio/market/twstock/theme/<slug>/index` | Taiwan Stock |
+| 4564 | `GET /studio/market/twstock/chip_breadth/<scope>` | Taiwan Stock |
+| 4640 | `GET /studio/market/twstock/chip_breadth/<scope>/<slug>` | Taiwan Stock |
+| 4723 | `POST /studio/market/twstock/screener/run` | Taiwan Stock |
+| 4874 | `GET /studio/market/twmarket/index/<index_id>` | Taiwan Market (大盤) |
+| 4917 | `GET /studio/market/twmarket/turnover` | Taiwan Market (大盤) |
+| 4960 | `GET /studio/market/twmarket/institutional` | Taiwan Market (大盤) |
+| 5004 | `GET /studio/market/twmarket/margin` | Taiwan Market (大盤) |
+| 5047 | `GET /studio/market/twmarket/margin_maintenance` | Taiwan Market (大盤) |
+| 5101 | `GET /studio/market/twmarket/dividend_points` | Taiwan Market (大盤) |
+| 5163 | `GET /studio/market/twfutures/ohlcv/<symbol>/<schema>` | Taiwan Futures & Options |
+| 5248 | `GET /studio/market/twfutures/ohlcv/symbols` | Taiwan Futures & Options |
+| 5276 | `GET /studio/market/twfutures/ohlcv/<symbol>/export/<year>` | Taiwan Futures & Options |
+| 5329 | `GET /studio/market/twfutures/bid_ask_vol/<symbol>` | Taiwan Futures & Options |
+| 5381 | `GET /studio/market/twfutures/daily/<futures_id>` | Taiwan Futures & Options |
+| 5436 | `GET /studio/market/twfutures/stock_futures/list` | Taiwan Futures & Options |
+| 5494 | `GET /studio/market/twfutures/stock_futures/liquidity_ranking` | Taiwan Futures & Options |
+| 5550 | `GET /studio/market/twfutures/stock_futures/batch/daily` | Taiwan Futures & Options |
+| 5590 | `GET /studio/market/twfutures/institutional/<futures_id>` | Taiwan Futures & Options |
+| 5647 | `GET /studio/market/twfutures/large_traders/<futures_id>` | Taiwan Futures & Options |
+| 5698 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>` | Taiwan Futures & Options |
+| 5773 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>/history` | Taiwan Futures & Options |
+| 5834 | `GET /studio/market/twfutures/option/institutional/<option_id>` | Taiwan Futures & Options |
+| 5871 | `GET /studio/market/twfutures/option/large_traders/<option_id>` | Taiwan Futures & Options |
+| 5909 | `GET /studio/market/twfutures/option/pcr` | Taiwan Futures & Options |
+| 5957 | `GET /studio/market/twfutures/carrying_cost/<identity>` | Taiwan Futures & Options |
+| 6058 | `GET /studio/market/db/ohlcv/<dataset>/<symbol>/<schema>` | Commodities |
+| 6119 | `GET /studio/market/anue/economic_calendar` | Macro |
 <!-- index:end -->
 <!-- regenerate (from the repo root): python3 - <<'EOF'
 import re
@@ -2100,9 +2101,10 @@ params = {"symbol": "1000PEPE", "period": "1d", "start_date": "2026-09-01", "end
 Taker (market-order) buy and sell turnover per coin, in USD, across **three exchanges**:
 Binance from the 5-minute kline's taker-buy quote volume (sell = the bar's total minus it),
 OKX from its USD taker volume, Gate.io from taker contracts × the same row's multiplier and
-mark price. **Perpetuals only — no spot — and aggregated from 5-minute bars, not from
-trade-by-trade prints.** Each exchange's own reported turnover is used; volume is never
-multiplied by a price borrowed from another venue.
+mark price. **Perpetuals only — spot is not in these totals — and aggregated from 5-minute
+bars, not from trade-by-trade prints.** Each exchange's own reported turnover is used; volume
+is never multiplied by a price borrowed from another venue. One coin's Binance spot taker flow
+next to its perpetual is `/taker_intensity/get_cvd_spot_perp`.
 
 **Parameters** — none.
 
@@ -2223,7 +2225,103 @@ print(data["windows"]["24h"]["net"], "line covers:", data["series"]["exchanges"]
 - `series.exchanges` being shorter than `exchanges[]` is the `full_7d` rule — compare the series
   against itself, not against `windows["24h"]`, which counts more venues.
 - `cvd[0] = 0` by construction: only the slope and the turning points carry information.
+- Perpetuals only, like the table. Spot next to the perpetual (Binance, share of turnover) is
+  `/taker_intensity/get_cvd_spot_perp`.
 - Gate.io and OKX buckets land about 10 minutes late.
+
+---
+
+## `GET /taker_intensity/get_cvd_spot_perp`
+
+| | |
+|---|---|
+| Name | 現貨與永續 CVD Spot vs Perpetual CVD |
+| Group | Crypto › Raw data › CVD |
+| Access | API plan or Blave Agent plan |
+| Rate limit | 200 / hour per key, plus the shared 500 / 5 min per key + per IP |
+| Data from | 2021-01-01, or the later of the coin's Binance spot and perpetual listings |
+| Update | 5-minute bars; responses are cached for about 5 minutes |
+
+One coin's net taker flow on the **Binance USDT spot pair** next to the **Binance USDT
+perpetual**, each as a rolling 7 / 30 / 90-day share of turnover:
+`(taker buy − taker sell) ÷ total turnover × 100`. All three windows come back in one call,
+with the spot close on the same time axis.
+
+**Parameters**
+
+| Name | In | Type | Required | Default | Allowed / format | Description |
+|---|---|---|---|---|---|---|
+| `symbol` | query | string | yes | — | `BTC`, `BTCUSDT`, `btc` (≤ 32 chars) | Coin, same rule as `/long_short_ratio/get_coin` |
+| `range` | query | string | no | `1y` | `3m`, `1y`, `all` | How far back, which also fixes the sampling step: `3m` = last 90 days, hourly; `1y` = last 365 days, every 4 hours; `all` = from *Data from*, daily. Anything else is a `400` |
+
+**Response** — `{"data": {"symbol", "has_spot", "spot_pair", "perp_symbol", "range", "resolution_s", "updated_at", "t", "price", "windows"}}`, parallel arrays, oldest → newest. A coin with no spot pair returns only `{"symbol", "has_spot": false}`.
+
+| Field | Type | Unit | Description |
+|---|---|---|---|
+| `symbol` | string | — | The normalised coin name (`BTCUSDT` → `BTC`) |
+| `has_spot` | bool | — | `false` = Binance has no USDT perpetual or no USDT spot pair for the coin; every other field is then absent |
+| `spot_pair` / `perp_symbol` | string | — | The two Binance symbols compared. They differ on multiplied contracts (`1000PEPEUSDT` perpetual ↔ `PEPEUSDT` spot) |
+| `range` / `resolution_s` | string / int | — / s | The range served and its sampling step: `3600` (`3m`), `14400` (`1y`), `86400` (`all`) |
+| `updated_at` | int | epoch s | Close of the last 5-minute bar that both markets have |
+| `t` | int[] | epoch s | Sample times on the `resolution_s` grid. **The last element is always `updated_at`**, so it can sit off the grid and closer than one step to the element before it |
+| `price` | float[] | USDT | Spot close at each sample (the last bar inside that sampling step); `null` when the step has no spot bar |
+| `windows` | object | — | Keys are the window lengths in days, as strings: `"7"`, `"30"`, `"90"` |
+| `windows.<d>.spot_pct` / `.perp_pct` | float[] | % | Net taker share over the `d` days ending at each `t`, 2 decimals. Positive = taker buying exceeds taker selling. `null` when that market has under 80% of the window's 5-minute bars (not listed long enough, or bars missing) |
+| `windows.<d>.spot_vol` / `.perp_vol` | int[] | USDT | Total turnover of that market over the same window — the denominator of the share; `null` under the same rule |
+| `windows.<d>.available` | bool | — | Both markets have been listed long enough for this window. `true` with a `null` last point means recent bars are missing, not a young listing |
+| `windows.<d>.median` | object / null | % | `{spot, perp, since}` — the median of each line over the whole `all` range, sampled hourly, the same for every `range`; `since` (epoch s) is where that history starts. `null` when either market has under one year of samples |
+
+**Errors**
+
+| Status | Body | When |
+|---|---|---|
+| 400 | `{"error": "invalid range", "ranges": ["3m", "1y", "all"]}` | `range` outside the list |
+| 400 | `{"error": "symbol is required"}` | `symbol` missing, blank, over 32 chars, or nothing left after the quote suffix is stripped |
+| 404 | `{"error": "<SYMBOL> is not a collected symbol"}` | The coin is not collected — an answer, not a transient |
+| 503 | `{"error": "cvd spot perp data unavailable", "reason": "<reason>"}` | Temporarily unavailable — retry. `reason` is `busy` (the coin's series is being rebuilt; a few seconds), `kline_not_ready` (its bars have not landed yet) or `spot_map_unavailable` (the spot ↔ perpetual pairing could not be read). `reason` can be absent |
+
+**Example**
+
+```python
+params = {"symbol": "BTCUSDT", "range": "3m"}
+data = requests.get(f"{BASE_URL}/taker_intensity/get_cvd_spot_perp", headers=headers, params=params, timeout=30).json()["data"]
+if data["has_spot"]:
+    month = data["windows"]["30"]
+    print("30d spot", month["spot_pct"][-1], "perp", month["perp_pct"][-1], "long-run median", month["median"])
+# Live capture 2026-12-01 (every array cut to its last 3 of 2161 points):
+# {"has_spot": true, "perp_symbol": "BTCUSDT", "spot_pair": "BTCUSDT", "symbol": "BTC",
+#  "range": "3m", "resolution_s": 3600, "updated_at": 1796093100,
+#  "t": [..., 1796086800, 1796090400, 1796093100],
+#  "price": [..., 59529.63, 59397.46, 60290.25],
+#  "windows": {"7": {"available": true, "median": {"perp": -0.43, "since": 1609459200, "spot": -1.26},
+#                    "perp_pct": [..., -0.38, -0.41, -0.1], "perp_vol": [..., 82922030751, 82713832870, 83018292443],
+#                    "spot_pct": [..., 1.25, 1.35, 2.11], "spot_vol": [..., 8039504996, 8051437256, 8122440921]},
+#              "30": {"available": true, "median": {"perp": -0.49, "since": 1609459200, "spot": -1.53},
+#                     "perp_pct": [..., -0.92, -0.92, -0.89], "perp_vol": [..., 398102144132, 398219834785, 399310435336],
+#                     "spot_pct": [..., -0.6, -0.57, -0.44], "spot_vol": [..., 41233471435, 41251504316, 41378454262]},
+#              "90": {"available": true, "median": {"perp": -0.41, "since": 1609459200, "spot": -1.48},
+#                     "perp_pct": [..., -0.95, -0.95, -0.93], "perp_vol": [..., 1064523084614, 1064314807462, 1065241334613],
+#                     "spot_pct": [..., -0.75, -0.74, -0.7], "spot_vol": [..., 114795485738, 114785621319, 114896194187]}}}
+```
+
+**Notes**
+- Binance only, on both sides, from 5-minute bars: taker buy is the bar's taker-buy quote volume,
+  taker sell is the bar's total quote volume minus it. Not trade-by-trade.
+- **A different basis from `/taker_intensity/get_cvd_table` / `get_cvd_coin`** (three exchanges,
+  perpetuals, net USD). This is a share of turnover in %, one exchange — do not add the two or
+  compare their levels.
+- The share is a rolling sum, not a cumulative line: each point already covers the whole window
+  ending there, so neighbouring points overlap. Compare `spot_pct` with `perp_pct` at the same
+  `t`, or either one with its own `median`.
+- Missing bars are never filled: a window short of bars is `null`, because a filled zero would
+  pull the share toward 0. Spot and perpetual are judged separately, so one can be `null`
+  while the other has a value.
+- A series starts at the first sample where any window has a value, so a recently listed coin
+  returns fewer points than the range implies.
+- **Rate limit — 200 / hour per key.** Each response is computed from the coin's full 5-minute
+  history on both markets. Every call with your key counts, including ones that come back
+  `400`, `404` or `503` — validate `range` before sending and drop symbols that 404 rather
+  than retrying them. One call returns all three windows; `range` changes only the span and step.
 
 ---
 
