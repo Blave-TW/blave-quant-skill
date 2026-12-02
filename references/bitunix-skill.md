@@ -6,10 +6,10 @@ Bitunix USDT-M perpetuals (one-way and hedge position modes) plus a spot wallet.
 are `https://www.bitunix.com/api-docs/futures/` and `https://www.bitunix.com/api-docs/spots/en_us/`;
 the official SDK is `https://github.com/BitunixOfficial/open-api`.
 
-**Nothing on this page is measured on a live key yet.** It comes from the docs and the official SDK
-(read 2026-11-28); where they disagree both forms are listed. Blave's own libs
-(`lib/account_bitunix.py`, `lib/order_bitunix.py`) ship locked until a real-account run passes —
-Bitunix is **not an officially supported venue yet**.
+Endpoints and fields come from the docs and the official SDK (read 2026-11-28); where they disagree
+both forms are listed. Facts marked **measured** were checked on a live account (2026-11-28 – 12-02,
+BTCUSDT, the minimum size, one-way and hedge, cross and isolated margin) — see Field-Verified
+Lessons. On a Blave Agent machine use the shipped libs (below), never hand-written calls.
 
 ## Broker Attribution
 
@@ -90,6 +90,17 @@ Equity = `available + frozen + margin + crossUnrealizedPNL + isolationUnrealized
 `{"type": "spot_futures" | "futures_spot", "coin": "USDT", "amount": "100"}` → transfer id.
 Money deposited on-chain arrives in spot and must be moved to futures before it can margin an order.
 
+**Position mode and margin mode** — both modes of each are supported:
+- Position mode (`ONE_WAY` / `HEDGE`) is account-wide; read it before every order (side table below).
+- Margin mode (`CROSS` / `ISOLATION`) is each pair's own account setting
+  (`POST /api/v1/futures/account/change_margin_mode`; refused while the pair has a position or an
+  order). An order carries no margin field and opens on the pair's mode. Do not switch a user's
+  margin mode for them. On isolated margin a liquidation takes that position's margin only.
+  Measured on both: orders, closes and TP/SL behave the same; the account row's `margin` includes
+  the isolated position's margin, counted once.
+- Leverage is the account's own setting and may differ by side (`longLeverage` / `shortLeverage`);
+  `qty` is base coin, so sizing never depends on it.
+
 ## Market Data (public, no key)
 
 | Purpose | Endpoint | Notes |
@@ -126,7 +137,7 @@ included) — more disconnects it, and an IP disconnected repeatedly may be bloc
 | `price` | LIMIT only, `quotePrecision` decimals |
 | `effect` | LIMIT: `GTC` (default) / `IOC` / `FOK` / `POST_ONLY` |
 | `reduceOnly` | `true` for a one-way close |
-| `clientId` | your id (keep to `[A-Za-z0-9_-]`, ≤ 32); a duplicate answers `30042` |
+| `clientId` | your id (keep to `[A-Za-z0-9_-]`, ≤ 32); **a reused one is NOT refused** (measured) |
 | `tpPrice` / `slPrice` … | optional TP/SL attached to an opening order |
 
 Reply: `{"orderId": "...", "clientId": "..."}`.
@@ -146,14 +157,22 @@ same way). Read the leg's `positionId` and `qty` from the pending positions righ
 and cap the close at that `qty`.
 
 **Positions:** `GET /api/v1/futures/position/get_pending_positions?includeSubAccounts=false`
-→ rows with `positionId`, `symbol`, `side` (`LONG` / `SHORT`), `qty` (base), `avgOpenPrice`,
-`unrealizedPNL`, `margin`, `leverage`, `liqPrice` (≤ 0 = no liquidation price), `positionMode`.
+→ rows with `positionId`, `symbol`, `side`, `qty` (base), `avgOpenPrice`, `unrealizedPNL`,
+`margin`, `leverage`, `liqPrice` (≤ 0 = no liquidation price), `positionMode`, `subAccountId`.
 No mark price on the row — read it from the tickers.
+- `side` is `LONG` / `SHORT` in the docs but **`BUY` / `SELL` on live accounts** (measured, both
+  modes) — accept both.
+- A main account's OWN rows carry `subAccountId` = its own uid (`user/info`), not null (measured).
+  Filtering out "any row with a subAccountId" reads every position as flat; keep rows whose
+  `subAccountId` is empty or this key's uid.
+- A flat account answers `[]` (measured). A reply with no data is an error, not flat.
 
 **Order state:** `GET /api/v1/futures/trade/get_order_detail?orderId=` (or `clientId=`) →
 `status` `INIT` / `NEW` / `PART_FILLED` (open), `FILLED`, `CANCELED`; history also has
-`PART_FILLED_CANCELED`, `EXPIRED`. `qty`, `tradeQty` (filled, base), `fee`, `reduceOnly`.
-`avgPrice` is in the SDK's class but not in the docs' examples — when it is missing, price the fill
+`PART_FILLED_CANCELED`, `EXPIRED`. A live resting limit answered **`NEW_`** (measured, not in the
+docs) — treat it as open. `qty`, `tradeQty` (filled, base), `fee`, `reduceOnly`.
+`avgPrice` is in the SDK's class, but a live FILLED market order answered **`avgPrice: null`**
+(measured); its `price` is Bitunix's protection price (mark × 1.01), never the fill. Price the fill
 from `GET /api/v1/futures/trade/get_history_trades?orderId=` (`qty`, `price`, `fee` per fill).
 An unknown order answers `20007`.
 
@@ -161,12 +180,14 @@ An unknown order answers `20007`.
 cancelled orders of the last 3 days), `get_history_trades`, `get_history_positions`;
 `skip` / `limit` (≤ 100) paging.
 
-**Never resend an order whose answer you did not read.** Look it up by `clientId` first; whether a
-filled `clientId` still refuses a resend is not documented.
+**Never resend an order whose answer you did not read.** Look it up by `clientId` first: Bitunix
+fills a filled order's `clientId` again under a new `orderId` (measured — `30042` never came), so a
+resend under the same `clientId` is not a safe retry.
 
 **Cancel:** `POST /api/v1/futures/trade/cancel_orders` `{"symbol", "orderList": [{"orderId"} | {"clientId"}]}`
 → `successList` / `failureList` (`errorCode`, `errorMsg`). A success line only means the request was
-taken — read the order back. `POST /api/v1/futures/trade/cancel_all_orders` `{"symbol"}`.
+taken — an order id that never existed came back code 0 in `successList` (measured). Read the order
+back. `POST /api/v1/futures/trade/cancel_all_orders` `{"symbol"}`.
 `get_pending_orders` lists open orders (`orderList`, `total`).
 
 **Post-only:** `effect: POST_ONLY`. No post-only error code is documented: read the order back —
@@ -178,8 +199,18 @@ Server-side (Bitunix watches the trigger, the machine does not need to be online
 
 - **Position TP/SL** — `POST /api/v1/futures/tpsl/position/place_order`
   `{"symbol", "positionId", "slPrice", "slStopType": "MARK_PRICE", "tpPrice", "tpStopType": "MARK_PRICE"}`
-  → `orderId`. Closes the whole position at market when it fires, whatever its size then.
-  **One per position.**
+  → `orderId`. **One per position.**
+  - **When it fires it closes the position of that moment**, whatever size it was placed on
+    (measured, one-way and hedge, long and short, cross and isolated: grown 0.0001 → 0.0002, all
+    0.0002 closed; shrunk 0.0002 → 0.0001, the rest closed and nothing opened the other way).
+    **Do not re-place it after adding to or reducing a position** — it already follows the size.
+    The `tpQty` / `slQty` in the pending list stay at the placing size: display only.
+  - **A second POST on the same position rewrites it in place** (same id, `orderId` null in the
+    reply) and **clears the price it does not carry** (measured). Always send both prices together;
+    to drop one side, cancel and place the other.
+  - A refused POST (`30022` / `30023`, trigger on the wrong side of the mark) leaves the old one as
+    it was (measured).
+  - Never POST over a TP/SL the user set or edited in the app — it would replace theirs.
 - **Partial TP/SL** — `POST /api/v1/futures/tpsl/place_order` with `tpQty` / `slQty` (base).
 - List: `GET /api/v1/futures/tpsl/get_pending_orders?symbol=` (`id`, `positionId`, prices, qtys);
   cancel: `POST /api/v1/futures/tpsl/cancel_order` `{"symbol", "orderId"}`; modify endpoints exist.
@@ -200,6 +231,45 @@ to just before the oldest row.
 
 Account id: `GET /api/spot/v1/user/info` → `uid` (a sub-account key answers its master's uid).
 
+## Blave Agent shipped libs
+
+`lib/account_bitunix.py` (equity, positions, spot holdings, deposits / withdrawals, signing) and
+`lib/order_bitunix.py` (market / limit / post-only, chase and TWAP via `lib/execute`, position
+TP/SL, cancel). **NEVER hand-write Bitunix order calls; import from these.** USDT-M perpetuals
+only — no spot orders. Credentials: `BITUNIX_API_KEY` / `BITUNIX_SECRET_KEY`.
+
+- One-way and hedge position modes; cross and isolated margin. The lib reads the position mode
+  before every order and never changes margin mode or leverage.
+- Equity = the futures wallet (`available + frozen + margin + crossUnrealizedPNL +
+  isolationUnrealizedPNL`; `bonus` left out). Spot coins show in holdings only.
+- TP/SL: one position TP/SL per leg on the mark price, never re-placed after a size change, and
+  never written over one the user set or changed in the app.
+- An order POST whose answer was not read is looked up by `clientId`, never resent; a retry goes
+  out only under a new `clientId`.
+
+## Field-Verified Lessons (live account, 2026-11-28 – 12-02)
+
+- **Side table holds on both modes.** One-way: a plain `SELL` (no `reduceOnly`) of a long's size
+  ends flat and the next `SELL` opens a short — one net position per symbol. Hedge: a close names
+  the leg (`side` = leg + `tradeSide CLOSE` + `positionId`).
+- **A reused `clientId` is filled again** under a new `orderId` — never rely on it to dedupe.
+- **`avgPrice` is null on a filled market order**; read the fill from `get_history_trades`.
+- **Position `side` reads `BUY` / `SELL`**, not `LONG` / `SHORT`.
+- **A main account's own position rows carry `subAccountId` = its uid.**
+- A resting limit's status is `NEW_`. A post-only priced through the book ends `CANCELED` with
+  nothing filled (no error code); one away from the book rests.
+- `priceProtectScope` read `0.01` for BTC / ETH / SOL: a limit buy above mark × 1.01 (or sell below
+  mark × 0.99) is refused.
+- Cancelling an id that never existed answers code 0 in `successList`; cancelling a TP/SL that is
+  already gone answers `20007`.
+- Position TP/SL: closes the position of the moment it fires; a second POST rewrites in place and
+  clears the side it omits; a refused POST leaves the old one standing (all above).
+- Isolated margin behaves as cross for orders, closes and TP/SL; the account `margin` includes the
+  isolated position's margin once.
+- **Not measured yet:** a real deposit or withdrawal in the fund-flow lists (whether a withdrawal's
+  `amount` excludes the fee), symbols other than BTCUSDT, chase / TWAP from the reconciler. If a
+  user's equity jumps, it may be a fund movement — do not call it profit or loss.
+
 ## Errors
 
 | Code | Meaning | Class |
@@ -218,4 +288,4 @@ Account id: `GET /api/spot/v1/user/info` → `uid` (a sub-account key answers it
 | `20011` / `30040` | account not allowed to trade / futures prohibited | account |
 | `30016` / `30017` | below the minimum qty | below minimum |
 | `30018` / `30019` | reduce-only with no position / same direction | reduce-only |
-| `30042` | duplicate clientId | look the order up |
+| `30042` | duplicate clientId (documented; a reused clientId was filled again, not refused — measured) | look the order up |

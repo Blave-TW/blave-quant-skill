@@ -15,7 +15,8 @@ Quant infrastructure for AI agents — the data layer and exchange-trading refer
 11. **Bitfinex** — Spot, margin, and funding/lending on Bitfinex
 12. **KuCoin** — Spot and futures trading on KuCoin
 13. **Gate.io** — Spot and USDT-settled perpetual futures trading on Gate.io
-14. **StockCoin** — USDT perpetuals on US / KR stocks, ETFs and commodities on StockCoin (no spot); plus US stock perps on Binance, Bybit, BingX and Bitget
+14. **Bitunix** — USDT-M perpetual futures trading on Bitunix
+15. **StockCoin** — USDT perpetuals on US / KR stocks, ETFs and commodities on StockCoin (no spot); plus US stock perps on Binance, Bybit, BingX and Bitget
 
 Official website: [https://blave.org](https://blave.org) | For more details, visit the [Blave Docs](https://blave.org/docs/en)
 
@@ -26,7 +27,7 @@ This skill is **documentation only** — it contains no executable code, scripts
 - All files are plain Markdown (`.md`)
 - No `package.json`, no scripts, no dependencies
 - All API calls are made directly by your agent — this skill only provides the instructions
-- Your API keys stay in your local `.env` file. This skill contains no executable code and does not transmit keys itself — however, following the instructions will cause your agent to send keys to Blave, BitMart, OKX, Bybit, BingX, Bitget, Binance, Bitfinex, KuCoin, Gate.io and StockCoin APIs when making calls. We recommend using API keys with minimum required permissions and enabling IP whitelisting where possible.
+- Your API keys stay in your local `.env` file. This skill contains no executable code and does not transmit keys itself — however, following the instructions will cause your agent to send keys to Blave, BitMart, OKX, Bybit, BingX, Bitget, Binance, Bitfinex, KuCoin, Gate.io, Bitunix and StockCoin APIs when making calls. We recommend using API keys with minimum required permissions and enabling IP whitelisting where possible.
 - API request signing (HMAC-SHA256) is performed by your agent in code — the reference docs include `openssl`/`curl` shell examples for illustration only. No local shell tools are required by this skill.
 
 You can inspect the full source at: [https://github.com/Blave-TW/blave-quant-skill](https://github.com/Blave-TW/blave-quant-skill)
@@ -203,6 +204,26 @@ Add the following to your `.env` file:
 BITGET_API_KEY=YOUR_API_KEY
 BITGET_SECRET_KEY=YOUR_SECRET_KEY
 BITGET_PASSPHRASE=YOUR_PASSPHRASE
+```
+
+### Bitunix API
+
+#### 1. Create Your Bitunix API Key
+
+1. Register at **[https://www.bitunix.com/](https://www.bitunix.com/)** (if you don't have an account). One-way and hedge position modes, cross and isolated margin are all supported
+2. Go to **API Management** and create a key with the purpose **Trading API**
+3. Enable permissions: **Trade** (do NOT enable Withdraw). A key created as "Bind Third-Party App" is read-only
+4. Save your credentials:
+   - **API Key**
+   - **Secret Key** (shown only once — save it immediately)
+
+#### 2. Add Bitunix Credentials
+
+Add the following to your `.env` file:
+
+```
+BITUNIX_API_KEY=YOUR_API_KEY
+BITUNIX_SECRET_KEY=YOUR_SECRET_KEY
 ```
 
 ---
