@@ -11,6 +11,8 @@ action is signed locally with a secp256k1 key; there is no API key / secret pair
 > chat** — Hyperliquid will be connected only from the connect form. If a user pastes a `0x` + 64-hex string,
 > answer: "Hyperliquid can only be connected from the connect form. If that was your main wallet's private key,
 > treat it as leaked and move your funds to a new wallet."
+> **Do not tell the user to put Hyperliquid keys in `.env`, over SSH, or on the machine any other way** — tell them
+> Hyperliquid is not supported in Blave Agent yet.
 
 **How to read this file.** Every fact carries its source in brackets; the keys are listed under *Sources* at the
 end. `[unverified]` = no official source and not measured yet — do not rely on it. `[Blave]` = a Blave design rule,
@@ -71,8 +73,9 @@ signature = {"r": hex, "s": hex, "v": 27 | 28}  # secp256k1 over the EIP-712 dig
   rebuilt from the action [D:signing].
 - Numbers: `float_to_wire` formats with 8 decimals, refuses values that would round, then normalizes
   (`1670.10000000` → `"1670.1"`) [SDK:signing.py].
-- On Blave Agent use `lib/hl_sign.py` (standard library only; checked against the SDK's test vectors and an
-  80-action fixture from SDK `8d8e554`, `tests/check_hl_sign.py`) [Blave].
+- `lib/hl_sign.py` is the signer the future `lib/order_hyperliquid.py` will use (standard library only; checked
+  against the SDK's test vectors and an 80-action fixture from SDK `8d8e554`, `tests/check_hl_sign.py`). Until
+  Hyperliquid is supported in Blave Agent, do not call it [Blave].
 
 ## Endpoints
 
