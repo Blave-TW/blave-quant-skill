@@ -1,0 +1,272 @@
+# Hyperliquid Trading
+
+**API:** `https://api.hyperliquid.xyz` (`POST /exchange` to act, `POST /info` to read) | **Testnet:** `https://api.hyperliquid-testnet.xyz` | **Symbols:** coin names from `meta` (`BTC`, `kPEPE`), not `BTCUSDT` | **Collateral:** USDC
+
+Validator-operated USDC-margined linear perpetuals on Hyperliquid's own L1 (one-way positions only). Every
+action is signed locally with a secp256k1 key; there is no API key / secret pair and no IP whitelist.
+
+> **Status in Blave Agent: not available yet.** No shipped `lib/order_hyperliquid.py` / `lib/account_hyperliquid.py`
+> and no connect form yet; `lib/hl_sign.py` (signing only) exists. Do not hand-write Hyperliquid order code on a
+> user's machine. **Never ask for, accept, repeat, store or write to a file a Hyperliquid private key typed in
+> chat** — Hyperliquid will be connected only from the connect form. If a user pastes a `0x` + 64-hex string,
+> answer: "Hyperliquid can only be connected from the connect form. If that was your main wallet's private key,
+> treat it as leaked and move your funds to a new wallet."
+
+**How to read this file.** Every fact carries its source in brackets; the keys are listed under *Sources* at the
+end. `[unverified]` = no official source and not measured yet — do not rely on it. `[Blave]` = a Blave design rule,
+not a Hyperliquid fact.
+
+## Keys and wallets
+
+| Fact | Source |
+|---|---|
+| Blave takes two values: the **main account address** (`HYPERLIQUID_API_KEY`, `0x` + 40 hex) and an **API wallet private key** (`HYPERLIQUID_SECRET_KEY`, `0x` + 64 hex). Never the main wallet's private key. | [Blave] |
+| An API wallet ("agent wallet") signs on behalf of the master account or any of its sub-accounts. | [D:nonces] |
+| API wallets are only used to sign; reads must use the **main account address** — the agent's address returns an empty result. | [D:nonces], [D:info] |
+| "The agent does not have permission to transfer or withdraw funds." | [SDK:examples/basic_agent.py] |
+| Withdrawals, `usdClassTransfer`, `approveAgent`, `approveBuilderFee` are user-signed actions (main wallet). `approveBuilderFee` "must be signed by the user's main wallet, not an agent/API wallet". | [SDK:signing.py], [D:builder-codes] |
+| Which other L1 actions an API wallet can sign (`vaultTransfer`, `subAccountTransfer`, `createSubAccount`, `updateIsolatedMargin`, `setReferrer`, `agentSetAbstraction`): no official list. | [unverified] |
+| `agentSendAsset` can be signed by an agent; "Destination must match the source address". `""` = the default USDC perp dex, `"spot"` = spot. | [D:exchange] |
+| An account can have 1 unnamed API wallet and up to 3 named ones, plus 2 named per sub-account. | [D:exchange] (`approveAgent.agentName`) |
+| A named API wallet can expire: append `valid_until {timestamp}` to the name; at most 180 days ahead. The default lifetime set by the Hyperliquid web app: | [D:exchange]; default [unverified] |
+| An API wallet and its nonce state can be pruned when (1) a new unnamed wallet is approved (replaces the unnamed one) or a new one is approved **with the same name**, (2) it expires, (3) the account that registered it "no longer has funds". | [D:nonces] |
+| Never reuse an API wallet address after it is deregistered: once its nonce set is pruned, old signed actions can be replayed. | [D:nonces] |
+| Expiry dates: `POST /info {"type":"extraAgents","user":<main>}`. Whether unnamed wallets are listed: | [SDK:info.py]; [unverified] |
+| Who an address is: `{"type":"userRole","user":<addr>}` → `{"role":"user"}`, `{"role":"agent","data":{"user":"0x…"}}`, `{"role":"vault"}`, `{"role":"subAccount","data":{"master":"0x…"}}`, `{"role":"missing"}`. | [D:info] |
+| No IP whitelist exists for API wallets: the key works from anywhere. | [D:exchange] (no such field) |
+| One API wallet per trading process: nonces are tracked per signer. Blave: one wallet per machine (cloud and desktop each their own), named differently from any other wallet the user keeps. | [D:nonces]; [Blave] |
+
+## Two signing schemes
+
+| | L1 action | User-signed action |
+|---|---|---|
+| Used for | order, cancel, cancelByCloid, batchModify, modify, updateLeverage, noop, scheduleCancel, TWAP, vault / sub-account actions … | withdraw3, usdSend, spotSend, usdClassTransfer, sendAsset, approveAgent, approveBuilderFee … |
+| Signed by | API wallet (or main wallet) | main wallet only |
+| SDK function | `sign_l1_action` | `sign_user_signed_action` |
+| Source | [SDK:signing.py], [SDK:exchange.py] | same |
+
+A Blave Agent machine signs **L1 actions only** and only six types: `order`, `cancel`, `cancelByCloid`,
+`batchModify`, `updateLeverage`, `noop` [Blave] (`lib/hl_sign.py` `ALLOWED_ACTIONS`).
+
+**L1 signature** [SDK:signing.py `action_hash`, `construct_phantom_agent`, `l1_payload`, `sign_inner`]:
+
+```
+data = msgpack(action)                         # field ORDER matters — same key order as the SDK builds
+     + nonce.to_bytes(8, "big")
+     + b"\x00"                                  # no vault (b"\x01" + 20-byte address for a vault / sub-account)
+     + b"\x00" + expiresAfter.to_bytes(8, "big")   # only when expiresAfter is set
+connectionId = keccak256(data)
+EIP-712: domain {name "Exchange", version "1", chainId 1337, verifyingContract 0x000…000}
+         type Agent(string source, bytes32 connectionId), source "a" on mainnet, "b" on testnet
+signature = {"r": hex, "s": hex, "v": 27 | 28}  # secp256k1 over the EIP-712 digest
+```
+
+- Keccak-256 is not `hashlib.sha3_256` (different padding) [Blave, measured: `keccak256(b"")` = `c5d24601…5d85a470`].
+- Field order matters for msgpack; remove trailing zeros from numbers; lowercase every address before signing
+  [D:signing].
+- A wrong signature does not say why: it recovers some other address and the reply is
+  `"L1 error: User or API Wallet 0x0123... does not exist."` or `"Must deposit before performing actions. User: 0x123..."`
+  [D:signing].
+- Recovering the right address locally does not prove the signature is right — the payload for recovery is
+  rebuilt from the action [D:signing].
+- Numbers: `float_to_wire` formats with 8 decimals, refuses values that would round, then normalizes
+  (`1670.10000000` → `"1670.1"`) [SDK:signing.py].
+- On Blave Agent use `lib/hl_sign.py` (standard library only; checked against the SDK's test vectors and an
+  80-action fixture from SDK `8d8e554`, `tests/check_hl_sign.py`) [Blave].
+
+## Endpoints
+
+`POST /exchange` body: `{"action": {...}, "nonce": <ms>, "signature": {...}, "vaultAddress": null, "expiresAfter": <ms>}`
+[D:exchange], [SDK:exchange.py `_post_action`].
+
+| Action | Body | Source |
+|---|---|---|
+| order | `{"type":"order","orders":[{"a":asset,"b":isBuy,"p":"px","s":"sz","r":reduceOnly,"t":{"limit":{"tif":"Alo"\|"Ioc"\|"Gtc"}} or {"trigger":{"isMarket":bool,"triggerPx":"px","tpsl":"tp"\|"sl"}},"c":cloid?}],"grouping":"na"\|"normalTpsl"\|"positionTpsl","builder":{"b":addr,"f":N}?}` | [D:exchange] |
+| cancel | `{"type":"cancel","cancels":[{"a":asset,"o":oid}]}`; optional `"f": true` (fast) — must be **omitted** when false | [D:exchange] |
+| cancelByCloid | `{"type":"cancelByCloid","cancels":[{"asset":asset,"cloid":"0x…"}]}`; same `f` rule | [D:exchange] |
+| batchModify | `{"type":"batchModify","modifies":[{"oid":oid or cloid,"order":{…order wire…}}]}`; optional `a` (always_place) — omitted when false | [D:exchange] |
+| updateLeverage | `{"type":"updateLeverage","asset":asset,"isCross":bool,"leverage":int}`, per coin | [D:exchange] |
+| noop | `{"type":"noop"}` — marks the nonce used, does nothing else | [D:exchange] |
+
+- `asset` for main-dex perps = index in `meta.universe` (`BTC = 0` on mainnet); builder-deployed (HIP-3) perps =
+  `100000 + perp_dex_index * 10000 + index_in_meta`; spot = `10000 + spot index` [D:asset-ids].
+- The API server answers only after the transaction is in a committed L1 block [D:api-servers].
+
+**`/info`** (no signature; always the main address) [D:info], [D:info-perps]:
+`meta`, `metaAndAssetCtxs`, `clearinghouseState`, `spotClearinghouseState`, `l2Book`, `allMids`, `orderStatus`,
+`frontendOpenOrders`, `userFills`, `userFillsByTime`, `userNonFundingLedgerUpdates`, `userRateLimit`, `userRole`,
+`userAbstraction`, `maxBuilderFee`, `approvedBuilders`, `referral`, `candleSnapshot` (latest 5,000 candles only),
+`extraAgents` [SDK:info.py].
+
+## Replies and errors
+
+| Fact | Source |
+|---|---|
+| Two layers: outer `status:"err"` = the whole payload rejected; outer `status:"ok"` carries one entry per order in `response.data.statuses`: `{"resting":{"oid"}}`, `{"filled":{"totalSz","avgPx","oid"}}` or `{"error":"…"}`. `ok` does not mean the order succeeded. | [D:exchange], [D:errors] |
+| Errors that are a deterministic function of the payload come back from pre-validation as a single error for the whole batch (empty batch, non-reduce-only TP/SL, too far from reference price, some tick errors). | [D:errors] |
+| Cancel statuses: `"success"` or `{"error":"Order was never placed, already canceled, or filled."}` | [D:exchange] |
+| `orderStatus` of an unknown oid / cloid: `{"status":"unknownOid"}`. | [D:info] |
+
+Order error strings [D:errors]:
+
+| Type | String |
+|---|---|
+| Tick | `Price must be divisible by tick size.` |
+| MinTradeNtl | `Order must have minimum value of $10.` |
+| PerpMargin | `Insufficient margin to place order.` |
+| ReduceOnly | `Reduce only order would increase position.` |
+| BadAloPx | `Post only order would have immediately matched, bbo was {bbo}.` |
+| IocCancel | `Order could not immediately match against any resting orders.` |
+| BadTriggerPx | `Invalid TP/SL price.` |
+| MarketOrderNoLiquidity | `No liquidity available for market order.` |
+| PositionIncreaseAtOpenInterestCap / PositionFlipAtOpenInterestCap | `Order would increase open interest while open interest is capped` |
+| TooAggressiveAtOpenInterestCap | `Order rejected due to price more aggressive than oracle while at open interest cap` |
+| OpenInterestIncrease | `Order would increase open interest too quickly` |
+| Oracle | `Order price too far from oracle` |
+| PerpMaxPosition | `Order would cause position to exceed margin tier limit at current leverage` |
+
+Not documented, to be measured on testnet before Blave relies on them — all **[unverified]**: the reply when
+`expiresAfter` has passed; a `noop` on an already-used nonce; a nonce below the lowest of the 100 kept; the
+address rate-limit refusal; an order whose builder fee exceeds the user's approval (and whether it comes back in the
+outer `err` or in `statuses`).
+
+`orderStatus` terminal values include `filled`, `canceled`, `triggered`, `rejected`, `marginCanceled`,
+`reduceOnlyCanceled`, `siblingFilledCanceled`, `delistedCanceled`, `liquidatedCanceled`, `scheduledCancel`,
+`selfTradeCanceled`, `openInterestCapCanceled`, `minTradeNtlRejected`, `iocCancelRejected`, `perpMarginRejected`,
+`reduceOnlyRejected`, `badAloPxRejected`, `tickRejected`, `oracleRejected` and more (full table in [D:info]).
+
+## Orders
+
+| Fact | Source |
+|---|---|
+| No market order type. The SDK's `market_open` sends an IOC limit at mid ± slippage, default `DEFAULT_SLIPPAGE = 0.05`, price rounded to 5 significant figures and `6 − szDecimals` decimals. | [SDK:exchange.py] |
+| ALO = post-only (cancelled instead of matching); IOC = unfilled part cancelled; GTC rests. | [D:exchange] |
+| Trigger orders fire on the **mark price**; market TP/SL has a 10% slippage tolerance. | [D:tpsl] |
+| `normalTpsl` children are placed only if the parent fully fills (or partially fills then is cancelled for insufficient margin); cancelling a partially filled parent cancels the children. | [D:tpsl] |
+| Position TP/SL from the web form defaults to the whole position; a fixed size does not resize with the position. What an API `positionTpsl` order closes when the position changed: | [D:tpsl]; API [unverified] |
+| TP/SL orders must be reduce-only (else rejected in pre-validation). | [D:errors] |
+| Positions are one-way only (`assetPositions[].type` = `"oneWay"`); closes still go reduce-only. | [D:info-perps]; [Blave] |
+| A plain (not reduce-only) order larger than the position flips it — Blave never counts "towards zero" as reduce. | [Blave] |
+| cloid: optional 128-bit hex string, `0x` + 32 hex; `orderStatus` takes an oid or a cloid; `cancelByCloid` cancels by it. | [D:exchange], [D:info] |
+| Resending the same cloid (while resting / after fill): | [unverified] |
+| Max open orders: 1000, +1 per 5M USDC volume, cap 5000; at ≥1000 open, new reduce-only and trigger orders are rejected. | [D:rate-limits] |
+| Max order value: market $30M (max leverage ≥25), $5M ([20,25)), $2M ([10,20)), else $500k; limit = 10× market. | [D:contract-specs] |
+| Delisting: positions settle at the 1-hour TWAP oracle price before the vote time, open orders are cancelled, no new orders. | [D:delisting] |
+| Fills (`userFills` / `userFillsByTime`): `fee` is the total fee **including** `builderFee`; `builderFee` is absent when 0; also `closedPnl`, `dir`, `oid`, `tid`, `px`, `sz`, `side`, `time`. Whether fills carry the cloid (the docs' examples have none): | [D:info]; cloid [unverified] |
+| `userFills` returns at most 2,000 recent fills; `userFillsByTime` at most 2,000 per reply and only the 10,000 most recent. | [D:info] |
+
+## Precision and minimums
+
+- Price: at most 5 significant figures and at most `6 − szDecimals` decimals for perps (`8 − szDecimals` spot);
+  integer prices are always valid (`123456` ok, `12345.6` not) [D:tick].
+- Size: rounded to the coin's `szDecimals` from `meta` [D:tick]. BTC `szDecimals` 5 [D:info-perps], [M:2026-12-07].
+- Minimum order value: $10 (`MinTradeNtl`) [D:errors]. What a reduce-only close of a remainder below $10 does:
+  [unverified].
+- Contract: 1 unit of the underlying; oracle in USDT, collateral USDC (quanto); PURR and HYPE oracles in USDC;
+  funding every hour; no expiry [D:contract-specs].
+
+## Nonce, expiresAfter and noop
+
+| Fact | Source |
+|---|---|
+| The 100 highest nonces are kept per signer; a new nonce must be larger than the smallest of them and never used before. | [D:nonces] |
+| Nonces must be within `(T − 2 days, T + 1 day)`, `T` = the block's unix ms timestamp. | [D:nonces] |
+| Nonces are per signer (the API wallet when an API wallet signs): sub-accounts signed by one API wallet share its nonce set. | [D:nonces] |
+| Suggested: an atomic counter per process, fast-forwarded to current ms. | [D:nonces] |
+| `expiresAfter` (ms): after it the action is rejected; an action cancelled for a stale `expiresAfter` costs 5× the address rate limit; user-signed actions do not support it. | [D:exchange] |
+| Which clock `expiresAfter` is compared with (block time or the API server's), and what `l2Book.time` is: not documented. | [unverified] |
+| `noop` marks its nonce used — "a more effective way to cancel in-flight orders than the cancel action". | [D:exchange] |
+| Whether an action rejected as expired still consumes its nonce: | [unverified] |
+| `l2Book.time` vs local receipt: −199 to +83 ms over 10 calls; two calls ~260 ms apart returned the same `time` (a cached snapshot). | [M:2026-12-07] |
+| Blave: nonce = ms of the estimated Hyperliquid time under a per-machine file lock; every L1 action carries `expiresAfter` = estimated Hyperliquid time + 60 s; duplicate-fill decisions only from the `noop` outcome on the same nonce, never from "cloid not found". | [Blave] |
+
+## Rate limits
+
+| Fact | Source |
+|---|---|
+| Per IP: REST weight 1,200 / minute. `exchange` = `1 + floor(batch_length / 40)`. Info weight 2: `l2Book`, `allMids`, `clearinghouseState`, `orderStatus`, `spotClearinghouseState`, `exchangeStatus`. **Weight 60: `userRole`.** Other documented info: 20. `userFills`, `userFillsByTime`, `historicalOrders` and others add weight per 20 items returned; `candleSnapshot` per 60. | [D:rate-limits] |
+| Per address (actions only, not info): 1 request per 1 USDC traded since inception, plus an initial buffer of 10,000; when limited, 1 request per 10 s. Cancels: `min(limit + 100000, limit * 2)`. A batch of n orders counts n. Query: `{"type":"userRateLimit","user":…}` → `cumVlm`, `nRequestsUsed`, `nRequestsCap`, `nRequestsSurplus`. | [D:rate-limits], [D:info] |
+| Unified account and portfolio margin: at most 50k user actions per day; standard: no such limit. | [D:abstraction] |
+| `reserveRequestWeight` buys extra actions at 0.0005 USDC each (Blave does not use it). | [D:exchange] |
+
+## Account modes, equity and transfers
+
+| Mode (`userAbstraction` reply) | Equity | Source |
+|---|---|---|
+| Unified (`"unifiedAccount"`, "recommended for most users"): one balance per asset across spot and every perp dex | spot clearinghouse; per-dex perp states "not meaningful" | [D:abstraction] |
+| Standard / manual: separate perp and spot, each dex separate | main dex `clearinghouseState.marginSummary.accountValue` | [D:abstraction], [D:info-perps] |
+| Portfolio margin (`"portfolioMargin"`) | — (Blave: not supported) | [D:abstraction] |
+| DEX abstraction (`"dexAbstraction"`, discontinued) | — (Blave: not supported) | [D:abstraction] |
+
+- `userAbstraction` documented values: `"unifiedAccount" | "portfolioMargin" | "disabled" | "default" | "dexAbstraction"`
+  [D:info]. A standard account answered `"disabled"` [M:2026-12-07]; when `"default"` appears: [unverified].
+- Unified equity = spot USDC + main-dex unrealized PnL: [unverified].
+- Transfers: an API wallet can move collateral between its own spot and perp dexes with `agentSendAsset`
+  [D:exchange]; `usdClassTransfer` (spot ↔ perp) is user-signed [D:exchange], [SDK:signing.py].
+- Out of reach of the perps view: HIP-3 dex balances and positions (`xyz:` coins) unless read per dex, vault
+  equity, staked HYPE, and anything on HyperEVM [D:info], [Blave].
+- Reads need the main address; the API wallet's own address reads empty [D:info].
+
+## Symbols and the price check
+
+- Strategy symbols are Binance-style (`BTCUSDT`); Hyperliquid uses the coin name (`BTC`). `k`-prefixed coins are
+  1000× units: `kPEPE` ↔ Binance `1000PEPEUSDT` [Blave], [M:2026-12-07].
+- Of the 6 listed `k` coins, 5 map to a Binance `1000…USDT`; **`kNEIRO` does not** (Binance lists `NEIROUSDT`)
+  [M:2026-12-07].
+- Blave refuses an entry when Hyperliquid's mark and Binance's last price differ by more than 5% (exits always go
+  through); a coin not listed on Binance cannot be entered [Blave].
+- Main dex 2026-12-07: 235 perps, 56 delisted (`isDelisted`), 7 `k` coins; BTC max leverage 40; 11 HIP-3 dexes
+  [M:2026-12-07].
+
+## Client order id mapping (Blave)
+
+Blave's order ids are `rc` + 18 digits. On Hyperliquid: cloid = `0x` + an 8-byte Blave marker (16 hex) + the 18-digit
+integer as 8 bytes big-endian (16 hex); read back, a cloid with the marker becomes `rc` + the integer zero-padded
+to 18 digits. Other ids are hashed (SHA-256, first 16 bytes) one way. [Blave]. The marker value is fixed with
+`lib/order_hyperliquid.py`: [unverified — not chosen yet].
+
+## Builder codes (fee attribution)
+
+| Fact | Source |
+|---|---|
+| A builder receives an extra fee on fills it sends for a user, set per order: `"builder": {"b": <address>, "f": <tenths of a basis point>}` (`f: 10` = 1 bp). It is charged **on top of** the user's trading fee ("1bp of the order notional will be charged to the user and sent to the builder"). | [D:builder-codes], [D:exchange], [D:staking-referral] |
+| The user first approves a max fee for the builder with `ApproveBuilderFee` (`maxFeeRate` as a percent string, e.g. `"0.001%"`), signed by the **main wallet**; revocable at any time; at most 10 active approvals per user. | [D:builder-codes], [D:exchange] |
+| Caps: 0.1% on perps, 1% on spot; not on the buying side of spot. | [D:builder-codes] |
+| Builder requirements: ≥100 USDC perps account value and standard account mode. | [D:builder-codes], [D:abstraction] |
+| Query: `{"type":"maxBuilderFee","user":…,"builder":…}` → an integer in tenths of a bp; `{"type":"approvedBuilders","user":…}` → addresses. | [D:info], [D:builder-codes] |
+| Optional `builder.s`: up to 5 sub-builders sharing the fee. | [D:exchange] |
+| Claimed through the referral reward claim; rewards claimable once >$1 and land in the spot balance. Collected total: `referral` reply. Daily fills: `https://stats-data.hyperliquid.xyz/Mainnet/builder_fills/{lowercase address}/{YYYYMMDD}.csv.lz4` (public). | [D:builder-codes], [D:referrals] |
+| Builder codes override referral codes for that order. | [D:staking-referral] |
+| Approval signing: the SDK sets `signatureChainId` `"0x66eee"`; the docs describe it as "the id of the chain used when signing". Whether wallets refuse a domain chainId other than the connected chain: | [SDK:signing.py], [D:exchange]; [unverified] |
+| An order whose `f` exceeds the approval is rejected — string and layer: | [unverified] |
+| Whether an already-placed trigger order with a builder still fills after the approval is revoked: | [unverified] |
+| Revoking by approving `"0%"`: | [unverified] |
+| Blave's builder address and rate | not published yet [Blave] |
+| Blave: no builder on stop-loss / take-profit orders; without a sufficient approval orders go without builder. | [Blave] |
+
+## Sources
+
+- [D:exchange] https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/exchange-endpoint
+- [D:info] https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint
+- [D:info-perps] https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals
+- [D:nonces] https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/nonces-and-api-wallets
+- [D:rate-limits] https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/rate-limits-and-user-limits
+- [D:tick] https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/tick-and-lot-size
+- [D:signing] https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/signing
+- [D:errors] https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/error-responses
+- [D:asset-ids] https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/asset-ids
+- [D:api-servers] https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/api-servers
+- [D:builder-codes] https://hyperliquid.gitbook.io/hyperliquid-docs/trading/builder-codes
+- [D:abstraction] https://hyperliquid.gitbook.io/hyperliquid-docs/trading/account-abstraction-modes
+- [D:contract-specs] https://hyperliquid.gitbook.io/hyperliquid-docs/trading/contract-specifications
+- [D:tpsl] https://hyperliquid.gitbook.io/hyperliquid-docs/trading/take-profit-and-stop-loss-orders-tp-sl
+- [D:delisting] https://hyperliquid.gitbook.io/hyperliquid-docs/trading/delisting
+- [D:referrals] https://hyperliquid.gitbook.io/hyperliquid-docs/referrals
+- [D:staking-referral] https://hyperliquid.gitbook.io/hyperliquid-docs/referrals/proposal-staking-referral-program
+- [SDK:…] https://github.com/hyperliquid-dex/hyperliquid-python-sdk at `8d8e554` (PyPI 0.24.1): `hyperliquid/exchange.py`,
+  `hyperliquid/info.py`, `hyperliquid/utils/signing.py`, `examples/basic_agent.py`
+- [M:2026-12-07] measured by Blave on the public mainnet API (`meta`, `perpDexs`, `l2Book`, `userAbstraction`)
+  and Binance `fapi/v1/exchangeInfo` on 2026-12-07
+- [Blave] Blave Agent design rule, not a Hyperliquid fact
+
+Official docs read 2026-12-08.

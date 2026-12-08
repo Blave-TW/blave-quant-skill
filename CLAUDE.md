@@ -61,6 +61,7 @@ No CLI or wrapper involved. All API calls are made directly by the agent.
 | `references/bitmart-spot-scenarios.md` | Spot common trading scenarios |
 | `references/bitmart-signature.md` | Python HMAC-SHA256 signature implementation + common mistakes |
 | `references/hyperliquid-api.md` | Hyperliquid API — all 9 endpoints with params, response format, cache times |
+| `references/hyperliquid-skill.md` | Hyperliquid trading (not yet in Blave Agent; not routed from `SKILL.md` until launch) — keys and API wallets, the two signing schemes, endpoints, error strings, precision, nonce / `expiresAfter` / `noop`, rate limits, account modes, symbols, cloid mapping, builder codes; every fact sourced, gaps marked unverified |
 | `references/bybit-skill.md` | Bybit spot + derivatives (UTA only) — auth, `referer` broker header, account structure, deposits/withdrawals, trading rules, operation flow, key endpoints, field-verified lessons |
 | `references/bingx-skill.md` | BingX overview — auth, source header, operation flow, quick reference |
 | `references/bingx-api-reference.md` | BingX 63 endpoints, Python signature, public market data + spot + perpetual swap |
