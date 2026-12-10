@@ -1419,7 +1419,7 @@ response = requests.get(f"{BASE_URL}/liquidation/get_alpha", headers=headers, pa
 | `labels` | float[] | USDT | 200 price buckets |
 | `oi_value` | float[] | USD | Estimated open interest at each bucket (model estimate, not real positions) |
 | `cumsum` | float[] | USD | Cumulative liquidation exposure across buckets |
-| `liquidation` | object | USD | `{"24h": {"buy_liq": [...], "sell_liq": [...]}}` — liquidations that happened over the last 24 h per bucket, extrapolated to a market-wide estimate: `buy_liq` = short liquidations, `sell_liq` = long liquidations |
+| `liquidation` | object | USD | `{"24h": {"buy_liq": [...], "sell_liq": [...]}}` — liquidations that happened over the last 24 h per bucket, as a Blave-built estimate for the whole market: `buy_liq` = short liquidations, `sell_liq` = long liquidations |
 
 **Errors**
 
