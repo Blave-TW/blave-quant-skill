@@ -101,6 +101,20 @@ signature = {"r": hex, "s": hex, "v": 27 | 28}  # secp256k1 over the EIP-712 dig
 `userAbstraction`, `maxBuilderFee`, `approvedBuilders`, `referral`, `candleSnapshot` (latest 5,000 candles only),
 `extraAgents` [SDK:info.py].
 
+**Candles** — `{"type":"candleSnapshot","req":{"coin":"BTC","interval":"1h","startTime":<ms>,"endTime":<ms>}}`:
+
+| Fact | Source |
+|---|---|
+| Intervals `1m 3m 5m 15m 30m 1h 2h 4h 8h 12h 1d 3d 1w 1M`; only the most recent 5,000 candles of an interval exist (1h ≈ 208 days). HIP-3 coins take the dex prefix (`xyz:XYZ100`). | [D:info] |
+| A time-range reply holds at most 500 elements; page on from the last returned timestamp. One reply held all 5,000 1h candles. | [D:info]; [M:2026-12-12] |
+| Candle fields: `t` open ms, `T` close ms, `s` coin, `i` interval, `o` `h` `l` `c` strings, `v` volume in coins, `n` trade count. | [M:2026-12-12] (the docs show the fields without defining them) |
+| The first candle is the one holding `startTime` (it can open before it); the still-forming candle is included. | [M:2026-12-12] |
+| A minute without trades still gets a candle (`n: 0`, flat): TNSR 1m had 4,679 such candles out of 4,958 and no gap. BTC 1d candles from 2023-01-01 to 2023-02-25 have zero volume; trading starts 2023-02-26. | [M:2026-12-12] |
+| An unknown coin answers HTTP 500 with body `null`; a delisted coin (`MATIC`) answers `[]`; an unsupported interval (`6h`) answers HTTP 422 `Failed to deserialize the JSON body into the target type`. | [M:2026-12-12] |
+| 1w candles open on **Thursday** 00:00 UTC, and 3d candles start on other days than Binance's. | [M:2026-12-12] |
+| Weight 20 plus more per 60 candles returned (how much more is not stated). | [D:rate-limits] |
+| Against Binance USDT-M perps (latest 5,000 1h candles to 2026-12-12; 1d from 2023): same timestamps, none missing on either side; close differs by a median 1.3 bp (BTC 1h) to 5.4 bp (kPEPE 1d vs `1000PEPEUSDT`), p99 ≤ 40 bp; highs and lows differ more on wicks (max 27% on TIA 1d, 2025-10-10). | [M:2026-12-12] |
+
 ## Replies and errors
 
 | Fact | Source |
@@ -232,7 +246,7 @@ to 18 digits. Other ids are hashed (SHA-256, first 16 bytes) one way. [Blave]. T
 
 | Fact | Source |
 |---|---|
-| A builder receives an extra fee on fills it sends for a user, set per order: `"builder": {"b": <address>, "f": <tenths of a basis point>}` (`f: 10` = 1 bp). It is charged **on top of** the user's trading fee ("1bp of the order notional will be charged to the user and sent to the builder"). | [D:builder-codes], [D:exchange], [D:staking-referral] |
+| A builder receives an extra fee on fills it sends for a user: `"builder": {"b": <address>, "f": <tenths of a basis point>}` (`f: 10` = 1 bp). It is charged **on top of** the user's trading fee ("1bp of the order notional will be charged to the user and sent to the builder"). | [D:builder-codes], [D:exchange], [D:staking-referral] |
 | The user first approves a max fee for the builder with `ApproveBuilderFee` (`maxFeeRate` as a percent string, e.g. `"0.001%"`), signed by the **main wallet**; revocable at any time; at most 10 active approvals per user. | [D:builder-codes], [D:exchange] |
 | Caps: 0.1% on perps, 1% on spot; not on the buying side of spot. | [D:builder-codes] |
 | Builder requirements: ≥100 USDC perps account value and standard account mode. | [D:builder-codes], [D:abstraction] |
@@ -240,12 +254,15 @@ to 18 digits. Other ids are hashed (SHA-256, first 16 bytes) one way. [Blave]. T
 | Optional `builder.s`: up to 5 sub-builders sharing the fee. | [D:exchange] |
 | Claimed through the referral reward claim; rewards claimable once >$1 and land in the spot balance. Collected total: `referral` reply. Daily fills: `https://stats-data.hyperliquid.xyz/Mainnet/builder_fills/{lowercase address}/{YYYYMMDD}.csv.lz4` (public). | [D:builder-codes], [D:referrals] |
 | Builder codes override referral codes for that order. | [D:staking-referral] |
+| `builder` is a key of the `order` **action**, next to `orders` and `grouping` — not of each order. Every order in one action (a `normalTpsl` parent and its TP/SL children included) carries the same builder or none; there is no per-order builder. | [D:exchange], [SDK:signing.py `order_wires_to_order_action`], [SDK:exchange.py `bulk_orders`] |
 | Approval signing: the SDK sets `signatureChainId` `"0x66eee"`; the docs describe it as "the id of the chain used when signing". Whether wallets refuse a domain chainId other than the connected chain: | [SDK:signing.py], [D:exchange]; [unverified] |
 | An order whose `f` exceeds the approval is rejected — string and layer: | [unverified] |
+| An action of several orders with an insufficient approval: one outer `err`, or an error in every `statuses` entry: | [unverified] |
+| Whether `normalTpsl` TP/SL children that went out with a builder charge the builder fee when they trigger: | [unverified] |
 | Whether an already-placed trigger order with a builder still fills after the approval is revoked: | [unverified] |
 | Revoking by approving `"0%"`: | [unverified] |
 | Blave's builder address and rate | not published yet [Blave] |
-| Blave: no builder on stop-loss / take-profit orders; without a sufficient approval orders go without builder. | [Blave] |
+| Blave: an action that carries a stop-loss or take-profit (`normalTpsl`, `positionTpsl`, a lone trigger order) goes **without** builder as a whole; entries, reductions and closes without TP/SL carry it. Without a sufficient approval, orders go without builder. | [Blave] |
 
 ## Sources
 
@@ -268,8 +285,10 @@ to 18 digits. Other ids are hashed (SHA-256, first 16 bytes) one way. [Blave]. T
 - [D:staking-referral] https://hyperliquid.gitbook.io/hyperliquid-docs/referrals/proposal-staking-referral-program
 - [SDK:…] https://github.com/hyperliquid-dex/hyperliquid-python-sdk at `8d8e554` (PyPI 0.24.1): `hyperliquid/exchange.py`,
   `hyperliquid/info.py`, `hyperliquid/utils/signing.py`, `examples/basic_agent.py`
+- [M:2026-12-12] measured by Blave on the public mainnet API (`candleSnapshot`, `metaAndAssetCtxs`) and
+  Binance `fapi/v1/klines` on 2026-12-12
 - [M:2026-12-07] measured by Blave on the public mainnet API (`meta`, `perpDexs`, `l2Book`, `userAbstraction`)
   and Binance `fapi/v1/exchangeInfo` on 2026-12-07
 - [Blave] Blave Agent design rule, not a Hyperliquid fact
 
-Official docs read 2026-12-08.
+Official docs read 2026-12-08; exchange endpoint, info endpoint and rate limits re-read 2026-12-12.
