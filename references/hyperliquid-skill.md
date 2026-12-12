@@ -107,13 +107,13 @@ signature = {"r": hex, "s": hex, "v": 27 | 28}  # secp256k1 over the EIP-712 dig
 |---|---|
 | Intervals `1m 3m 5m 15m 30m 1h 2h 4h 8h 12h 1d 3d 1w 1M`; only the most recent 5,000 candles of an interval exist (1h ≈ 208 days). HIP-3 coins take the dex prefix (`xyz:XYZ100`). | [D:info] |
 | A time-range reply holds at most 500 elements; page on from the last returned timestamp. One reply held all 5,000 1h candles. | [D:info]; [M:2026-12-12] |
-| Candle fields: `t` open ms, `T` close ms, `s` coin, `i` interval, `o` `h` `l` `c` strings, `v` volume in coins, `n` trade count. | [M:2026-12-12] (the docs show the fields without defining them) |
+| Candle fields: `t` open ms, `T` close ms, `s` coin, `i` interval, `o` `h` `l` `c` strings, `v` volume in units of the coin (kPEPE units for `kPEPE`: the median HL / Binance volume ratio is 0.14–0.22 for BTC and 0.03 for kPEPE vs `1000PEPEUSDT`), `n` the number of trades. | [M:2026-12-12]; `n` inferred from the name — the docs show the fields without defining them |
 | The first candle is the one holding `startTime` (it can open before it); the still-forming candle is included. | [M:2026-12-12] |
-| A minute without trades still gets a candle (`n: 0`, flat): TNSR 1m had 4,679 such candles out of 4,958 and no gap. BTC 1d candles from 2023-01-01 to 2023-02-25 have zero volume; trading starts 2023-02-26. | [M:2026-12-12] |
+| A minute without trades still gets a candle (`n: 0`, flat): TNSR 1m had 4,679 such candles out of 4,958 and no gap. BTC 1d candles from 2023-01-01 to 2023-02-25 have zero volume; the first BTC 1d candle with volume is 2023-02-26. | [M:2026-12-12] |
 | An unknown coin answers HTTP 500 with body `null`; a delisted coin (`MATIC`) answers `[]`; an unsupported interval (`6h`) answers HTTP 422 `Failed to deserialize the JSON body into the target type`. | [M:2026-12-12] |
-| 1w candles open on **Thursday** 00:00 UTC, and 3d candles start on other days than Binance's. | [M:2026-12-12] |
+| 1w candles open on **Thursday** 00:00 UTC, and 3d candles start on other days than Binance's; 2h / 4h / 8h / 12h / 1d open on multiples of the interval from 00:00 UTC, as Binance's do. | [M:2026-12-12] |
 | Weight 20 plus more per 60 candles returned (how much more is not stated). | [D:rate-limits] |
-| Against Binance USDT-M perps (latest 5,000 1h candles to 2026-12-12; 1d from 2023): same timestamps, none missing on either side; close differs by a median 1.3 bp (BTC 1h) to 5.4 bp (kPEPE 1d vs `1000PEPEUSDT`), p99 ≤ 40 bp; highs and lows differ more on wicks (max 27% on TIA 1d, 2025-10-10). | [M:2026-12-12] |
+| Against Binance USDT-M perps (latest 5,000 1h candles to 2026-12-12; 1d from 2023): same timestamps, none missing on either side; close differs by a median 1.3 bp (BTC 1h) to 5.4 bp (kPEPE 1d vs `1000PEPEUSDT`), p99 ≤ 40 bp, max 80 bp; highs and lows differ more on wicks — p99 up to 348 bp, max 50% (kPEPE 1d low, 2024-02-28), 27% (TIA 1d high, 2023-10-31), 11% (BTC 1d low). | [M:2026-12-12] |
 
 ## Replies and errors
 
