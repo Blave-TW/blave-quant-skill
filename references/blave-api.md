@@ -5177,7 +5177,7 @@ future_div = df[df["estimated"]].set_index("date")["points"]
 | Access | API plan or Blave Agent plan |
 | Rate limit | 500 / 5 min per key + per IP |
 | Data from | TXF 2011-01-03; MXF 2020-03-22 (1d); stock futures per contract |
-| Update | TXF / MXF near-real-time; stock futures after the close, not intraday |
+| Update | TXF / MXF near-real-time; stock futures currently paused |
 
 **Parameters**
 
@@ -5249,8 +5249,8 @@ def fetch_txf_chunked(schema, start, end, chunk_days=28):
   date from `ts` rather than assuming the timestamp is date-aligned.
 - TXF's start date holds for `1d` and intraday; MXF's is for `1d`. Stock futures start per contract
   — `CAF` has `1d` bars at least as early as 2016-09-18.
-- TXF / MXF bars update intraday. Stock-futures bars are not updated during the session; they
-  are filled after the close.
+- TXF / MXF bars update intraday. Stock-futures bars are currently paused: the series stops at
+  the last day stored and resumes once the after-close data job is live.
 
 ---
 
@@ -5344,7 +5344,7 @@ bars_60m = (raw[["open", "high", "low", "close", "volume"]]
 | Access | API plan or Blave Agent plan |
 | Rate limit | 500 / 5 min per key + per IP |
 | Data from | 2018-02-22 (TXF) |
-| Update | TXF / MXF aggregated from live ticks intraday, replaced with the official ticks after the close; other symbols not refreshed intraday |
+| Update | TXF / MXF aggregated from live ticks intraday, replaced with the official ticks after the close; stock futures currently paused |
 
 **Parameters**
 
