@@ -2833,10 +2833,11 @@ rows = requests.get(f"{BASE_URL}/studio/market/twstock/quote/all", headers=heade
 Max range per request (`end` − `start`): `1m` 31 d · `5m` 62 d · `15m` 93 d · `30m` 186 d ·
 `60m` 365 d · `1d` 3650 d.
 
-**Response** — `{"stock_id", "schema", "data": [...]}`.
+**Response** — `{"stock_id", "schema", "data": [...]}`, plus `incomplete_before` when it applies.
 
 | Field | Type | Unit | Description |
 |---|---|---|---|
+| `incomplete_before` | string | UTC ISO | Only when the range reaches today and today's bars are not complete yet: today's bars before this minute-start label may be missing or partial (the stock was not being tracked live from the 09:00 open). The post-close official correction fills the day and the field goes away. Absent = no known gap |
 | `ts` | string | UTC ISO | Bar open time (minute-start label); the 13:30 Taipei bar is the closing auction |
 | `open` / `high` / `low` / `close` | float | TWD | Prices |
 | `volume` | int | lots (張), not shares | Volume. `TAIEX` bars always carry `volume: 0` at every schema — the index has no volume, so none is served; do not read it as a turnover figure |
@@ -2863,9 +2864,12 @@ body = requests.get(f"{BASE_URL}/studio/market/twstock/minute/ohlcv/2330/1m", he
 ```
 
 **Notes**
-- Coverage is demand-driven: any listed stock can be queried; the first query seeds ~30 recent
-  days and enrolls the stock for live tracking, and deep history (2019-01 →) backfills
-  afterwards. Check `minute/ohlcv/symbols` before requesting years of history.
+- Coverage is demand-driven: any listed stock can be queried. A stock with no minute data yet
+  answers `200` with `[]`; the query enrolls it for live tracking from that moment and queues its
+  deep history (2019-01 →), which backfills over the following days. Check `minute/ohlcv/symbols`
+  before requesting history.
+- A stock enrolled during the session has today's bars only from then on, flagged by
+  `incomplete_before`; the whole day is filled after the close.
 - A range with no data returns `200` with `[]`.
 - A still-forming bar is not returned; use `/quote/<stock_id>` for the live price.
 - Split long spans into chunks within the per-schema cap.
@@ -5173,7 +5177,7 @@ future_div = df[df["estimated"]].set_index("date")["points"]
 | Access | API plan or Blave Agent plan |
 | Rate limit | 500 / 5 min per key + per IP |
 | Data from | TXF 2011-01-03; MXF 2020-03-22 (1d); stock futures per contract |
-| Update | Near-real-time |
+| Update | TXF / MXF near-real-time; stock futures after the close, not intraday |
 
 **Parameters**
 
@@ -5245,7 +5249,8 @@ def fetch_txf_chunked(schema, start, end, chunk_days=28):
   date from `ts` rather than assuming the timestamp is date-aligned.
 - TXF's start date holds for `1d` and intraday; MXF's is for `1d`. Stock futures start per contract
   — `CAF` has `1d` bars at least as early as 2016-09-18.
-- Bars are refreshed on request.
+- TXF / MXF bars update intraday. Stock-futures bars are not updated during the session; they
+  are filled after the close.
 
 ---
 
@@ -5339,7 +5344,7 @@ bars_60m = (raw[["open", "high", "low", "close", "volume"]]
 | Access | API plan or Blave Agent plan |
 | Rate limit | 500 / 5 min per key + per IP |
 | Data from | 2018-02-22 (TXF) |
-| Update | Aggregated from ticks, refreshed on request |
+| Update | TXF / MXF aggregated from live ticks intraday, replaced with the official ticks after the close; other symbols not refreshed intraday |
 
 **Parameters**
 
