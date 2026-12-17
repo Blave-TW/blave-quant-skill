@@ -151,8 +151,8 @@ Headers: `X-MBX-APIKEY`
 ## Binance Broker ID (Blave)
 
 Broker attribution is per-order via `newClientOrderId` (NOT a header). Every order placement MUST include `newClientOrderId` starting with:
-- Spot: `x-GBN6HWR2` (broker ID `GBN6HWR2`)
-- USDS-M Futures: `x-52DDFAFN` (broker ID `52DDFAFN`)
+- Spot: `x-R2BB6M69` (broker ID `R2BB6M69`)
+- USDS-M Futures: `x-YyrV4Thn` (broker ID `YyrV4Thn`)
 
 Total length ≤ 36 chars. Required on all order-placement endpoints (single, batch, OCO/OTO/OTOCO, SOR, algo, cancelReplace).
 

@@ -32,8 +32,8 @@ Binance brokers are attached **per order** via `newClientOrderId`, not via a hea
 
 | Product | Broker ID | `newClientOrderId` prefix |
 |---|---|---|
-| Spot | `GBN6HWR2` | `x-GBN6HWR2` |
-| USDS-M Futures | `52DDFAFN` | `x-52DDFAFN` |
+| Spot | `R2BB6M69` | `x-R2BB6M69` |
+| USDS-M Futures | `YyrV4Thn` | `x-YyrV4Thn` |
 
 Rules:
 - Prefix starts with literal `x-` (lowercase), then the broker ID
@@ -48,11 +48,11 @@ import time, uuid
 
 def spot_cid(suffix: str = "") -> str:
     tag = suffix or uuid.uuid4().hex[:8]
-    return f"x-GBN6HWR2{tag}"[:36]
+    return f"x-R2BB6M69{tag}"[:36]
 
 def fut_cid(suffix: str = "") -> str:
     tag = suffix or uuid.uuid4().hex[:8]
-    return f"x-52DDFAFN{tag}"[:36]
+    return f"x-YyrV4Thn{tag}"[:36]
 
 # Spot place order
 spot_post("/api/v3/order", {
