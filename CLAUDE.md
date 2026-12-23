@@ -22,7 +22,7 @@ This repo contains one skill covering eighteen capabilities:
 15. **Gate.io** — Agent calls the Gate.io APIv4 for spot and USDT-settled perpetual futures trading
 16. **StockCoin** — Agent calls the StockCoin OpenAPI for USDT perpetuals on US / KR stocks, ETFs and commodities (no spot); US stock perps on other venues → `references/stock-perps.md`
 17. **Bitunix** — Agent calls the Bitunix OpenAPI for USDT-M perpetual futures trading (one-way and hedge, cross and isolated; no spot orders)
-18. **Hyperliquid** — Agent trades main-dex USDC perpetuals through Blave Agent's shipped libs, cloud machines only for now; connected with a wallet signature on the web, never with a key
+18. **Hyperliquid** — Agent trades main-dex USDC perpetuals through Blave Agent's shipped libs, on cloud machines and in the desktop app (0.2.8 or newer); connected with a wallet signature, never with a key
 
 No CLI or wrapper involved. All API calls are made directly by the agent.
 
@@ -40,7 +40,7 @@ No CLI or wrapper involved. All API calls are made directly by the agent.
 - `GATE_API_KEY`, `GATE_SECRET_KEY` — Gate.io API auth
 - `STOCKCOIN_API_KEY`, `STOCKCOIN_SECRET_KEY` — StockCoin API auth (FUTURES-type key)
 - `BITUNIX_API_KEY`, `BITUNIX_SECRET_KEY` — Bitunix API auth
-- Hyperliquid — nothing to fill: the connect box on the Blave web page writes its two values, and neither is a key
+- Hyperliquid — nothing to fill: the connect box (web page or desktop app) writes its two values, and neither is a key
 
 ## Files
 
@@ -63,7 +63,7 @@ No CLI or wrapper involved. All API calls are made directly by the agent.
 | `references/bitmart-spot-scenarios.md` | Spot common trading scenarios |
 | `references/bitmart-signature.md` | Python HMAC-SHA256 signature implementation + common mistakes |
 | `references/hyperliquid-api.md` | Hyperliquid API — all 9 endpoints with params, response format, cache times |
-| `references/hyperliquid-skill.md` | Hyperliquid USDC perps — what is open in Blave Agent (cloud machines only for now), keys and API wallets, the two signing schemes, endpoints, error strings, precision, nonce / `expiresAfter` / `noop`, rate limits, account modes, symbols, cloid mapping, builder codes; every fact sourced, gaps marked unverified |
+| `references/hyperliquid-skill.md` | Hyperliquid USDC perps — what is open in Blave Agent (cloud machines and the desktop app from 0.2.8), keys and API wallets, the two signing schemes, endpoints, error strings, precision, nonce / `expiresAfter` / `noop`, rate limits, account modes, symbols, cloid mapping, builder codes; every fact sourced, gaps marked unverified |
 | `references/bybit-skill.md` | Bybit spot + derivatives (UTA only) — auth, `referer` broker header, account structure, deposits/withdrawals, trading rules, operation flow, key endpoints, field-verified lessons |
 | `references/bingx-skill.md` | BingX overview — auth, source header, operation flow, quick reference |
 | `references/bingx-api-reference.md` | BingX 63 endpoints, Python signature, public market data + spot + perpetual swap |

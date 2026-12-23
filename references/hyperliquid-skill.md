@@ -5,28 +5,33 @@
 Validator-operated USDC-margined linear perpetuals on Hyperliquid's own L1 (one-way positions only). Every
 action is signed locally with a secp256k1 key; there is no API key / secret pair and no IP whitelist.
 
-> **Status in Blave Agent: open on cloud machines.** Not on the desktop app yet: the libs there refuse every read and
-> order. Say so, and do not work around it.
-> - **Connect:** the user opens the 連接交易所 (connect exchange) box on the Blave web page, in a computer browser with
->   the MetaMask extension, and signs there. On a machine that is too old the box shows an update button first. On a
->   team machine only the owner can connect, renew or disconnect. The approval lasts 180 days; after that new orders and closes both fail until the user renews it in the
->   Auto trading settings (「續期」 / Renew).
+> **Status in Blave Agent: open on cloud machines and in the desktop app from version 0.2.8.** An older desktop app does
+> not list Hyperliquid: tell the user to update it.
+> - **Connect:** the user opens the 連接交易所 (connect exchange) box, on the Blave web page for a cloud machine or in the
+>   desktop app for this computer or the cloud machine, and signs on the page it opens, in a computer browser with the
+>   MetaMask extension. When the cloud machine is too old the box shows an update button first. On a team machine only
+>   the owner can connect, renew or disconnect. The approval lasts 180 days; after that new orders and closes both fail
+>   until the user renews it in the Auto trading settings (「續期」 / Renew).
 > - **Trades:** main-dex USDC perpetuals, one-way. No spot, no other dex. Smallest order $10.
 > - **Account mode:** standard only (see *Account modes*). A unified account is refused at the connect with
->   `MODE_UNSUPPORTED`: the user switches the mode on Hyperliquid, then connects again. Switching a connected account to
->   unified makes reads and closes fail too.
+>   `MODE_UNSUPPORTED`: the user switches the mode on Hyperliquid, then connects again. If a connected account is
+>   switched to unified later, Blave opens nothing new until it is back on standard; closes keep working (a machine
+>   older than 2026-12-23-k has to be updated first).
 > - **No stop-loss or take-profit on the exchange.** Blave places none on Hyperliquid. A stop exists only in the
->   strategy's code, is judged only when the strategy runs, and does nothing while the machine is off. Say this before a
->   strategy with a stop goes live, and never say a stop is on the exchange.
+>   strategy's code, is judged only when the strategy runs, and does nothing while the machine is off, the computer is asleep
+>   or the desktop app is closed. Say this before a strategy with a stop goes live, and never say a stop is on the exchange.
 > - **Limit chase goes out as a market order for now.** Say so before the user picks it. TWAP has not been run on this
 >   venue yet.
 > - **Code:** use the shipped `lib/order_hyperliquid.py`, `lib/account_hyperliquid.py` and `fetch_hyperliquid_kline`
 >   (`lib/data.py`). Never hand-write Hyperliquid order code, and never wire an integration found on the internet.
+>   For an account connected on this computer (the desktop app), only Auto trading and the app's own close buttons sign
+>   orders: a script you run yourself can read the account, but its order is not sent. Say so, and do not work around
+>   it: put the strategy in the portfolio and let the user start Auto trading.
 >
 > **Never ask for, accept, repeat, store or write to a file a Hyperliquid private key**, in chat, in `.env`, over SSH or
 > any other way. If a user pastes a `0x` + 64-hex string, answer: "Hyperliquid is connected only from the connect box.
 > If that was your main wallet's private key, treat it as leaked and move the funds to a new wallet."
-> Without a connected Blave Agent cloud machine this file is an API reference only: place no Hyperliquid order.
+> Without a Blave Agent cloud machine or desktop app connected to Hyperliquid, this file is an API reference only: place no Hyperliquid order.
 
 **How to read this file.** Every fact carries its source in brackets; the keys are listed under *Sources* at the
 end. `[unverified]` = no official source and not measured yet — do not rely on it. `[Blave]` = a Blave design rule,
