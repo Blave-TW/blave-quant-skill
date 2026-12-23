@@ -8,8 +8,8 @@ action is signed locally with a secp256k1 key; there is no API key / secret pair
 > **Status in Blave Agent: open on cloud machines.** Not on the desktop app yet: the libs there refuse every read and
 > order. Say so, and do not work around it.
 > - **Connect:** the user opens the 連接交易所 (connect exchange) box on the Blave web page, in a computer browser with
->   the MetaMask extension, and signs there. A cloud machine whose `VERSION` is older than `2026-12-23-j` is updated
->   first. The approval lasts 180 days; after that new orders and closes both fail until the user renews it in the
+>   the MetaMask extension, and signs there. On a machine that is too old the box shows an update button first. On a
+>   team machine only the owner can connect, renew or disconnect. The approval lasts 180 days; after that new orders and closes both fail until the user renews it in the
 >   Auto trading settings (「續期」 / Renew).
 > - **Trades:** main-dex USDC perpetuals, one-way. No spot, no other dex. Smallest order $10.
 > - **Account mode:** standard only (see *Account modes*). A unified account is refused at the connect with
@@ -42,7 +42,7 @@ not a Hyperliquid fact.
 | API wallets are only used to sign; reads must use the **main account address** — the agent's address returns an empty result. | [D:nonces], [D:info] |
 | "The agent does not have permission to transfer or withdraw funds." | [SDK:examples/basic_agent.py] |
 | Withdrawals, `usdClassTransfer`, `approveAgent`, `approveBuilderFee` are user-signed actions (main wallet). `approveBuilderFee` "must be signed by the user's main wallet, not an agent/API wallet". | [SDK:signing.py], [D:builder-codes] |
-| An API wallet **can** sign `vaultTransfer` (at least 5 USDC, locked about 4 days) and `updateIsolatedMargin`. So a leaked API wallet key can move money into someone else's vault, close to a withdrawal: keep only trading money in the account, and revoke the API wallet on Hyperliquid if its key may have leaked. | [M:2026-12-19] testnet |
+| An API wallet **can** sign `vaultTransfer` (at least 5 USDC; the HLP vault locks a deposit for about 4 days) and `updateIsolatedMargin`. So a leaked API wallet key can move money into someone else's vault, close to a withdrawal: keep only trading money in the account, and revoke the API wallet on Hyperliquid if its key may have leaked. | [M:2026-12-19] testnet |
 | Whether it can sign `subAccountTransfer`, `createSubAccount`, `setReferrer`, `agentSetAbstraction`: no official list. | [unverified] |
 | `agentSendAsset` can be signed by an agent; "Destination must match the source address". `""` = the default USDC perp dex, `"spot"` = spot. | [D:exchange] |
 | An account can have 1 unnamed API wallet and up to 3 named ones, plus 2 named per sub-account. | [D:exchange] (`approveAgent.agentName`) |
@@ -287,8 +287,7 @@ to 18 digits. Other ids are hashed (SHA-256, first 16 bytes) one way. [Blave]. T
 | Whether `normalTpsl` TP/SL children that went out with a builder charge the builder fee when they trigger: | [unverified] |
 | Whether an already-placed trigger order with a builder still fills after the approval is revoked: | [unverified] |
 | Revoking by approving `"0%"`: | [unverified] |
-| Blave sends no builder code today: no builder address is set in `lib/order_hyperliquid.py`. The next row applies once one is. | [Blave] |
-| Blave: an action that carries a stop-loss or take-profit (`normalTpsl`, `positionTpsl`, a lone trigger order) goes **without** builder as a whole; entries, reductions and closes without TP/SL carry it. Without a sufficient approval, orders go without builder. | [Blave] |
+| Blave sends no builder code today. | [Blave] |
 
 ## Sources
 
