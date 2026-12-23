@@ -64,60 +64,60 @@ moves lines (command in the comment under the table).
 | 2812 | `GET /studio/market/twstock/minute/ohlcv/<stock_id>/<schema>` | Taiwan Stock |
 | 2879 | `GET /studio/market/twstock/minute/ohlcv/symbols` | Taiwan Stock |
 | 2905 | `GET /studio/market/twstock/kbar/<stock_id>` | Taiwan Stock |
-| 2958 | `GET /studio/market/twstock/market_value/<stock_id>` | Taiwan Stock |
-| 2993 | `GET /studio/market/twstock/market_value/all` | Taiwan Stock |
-| 3073 | `GET /studio/market/twstock/per/<stock_id>` | Taiwan Stock |
-| 3120 | `GET /studio/market/twstock/financials/<stock_id>` | Taiwan Stock |
-| 3168 | `GET /studio/market/twstock/balance_sheet/<stock_id>` | Taiwan Stock |
-| 3201 | `GET /studio/market/twstock/cashflow/<stock_id>` | Taiwan Stock |
-| 3256 | `GET /studio/market/twstock/monthly_revenue/<stock_id>` | Taiwan Stock |
-| 3308 | `GET /studio/market/twstock/ratios/<stock_id>` | Taiwan Stock |
-| 3397 | `GET /studio/market/twstock/dividend/<stock_id>` | Taiwan Stock |
-| 3461 | `GET /studio/market/twstock/news/<stock_id>` | Taiwan Stock |
-| 3512 | `GET /studio/market/twstock/institutional/<stock_id>` | Taiwan Stock |
-| 3567 | `GET /studio/market/twstock/margin/<stock_id>` | Taiwan Stock |
-| 3622 | `GET /studio/market/twstock/shareholding/<stock_id>` | Taiwan Stock |
-| 3667 | `GET /studio/market/twstock/foreign_shareholding/<stock_id>` | Taiwan Stock |
-| 3715 | `GET /studio/market/twstock/gov_bank/<stock_id>` | Taiwan Stock |
-| 3762 | `GET /studio/market/twstock/lending/<stock_id>` | Taiwan Stock |
-| 3807 | `GET /studio/market/twstock/broker/search` | Taiwan Stock |
-| 3843 | `GET /studio/market/twstock/broker/stock/<stock_id>` | Taiwan Stock |
-| 3898 | `GET /studio/market/twstock/broker/trader/<trader_id>` | Taiwan Stock |
-| 3935 | `GET /studio/market/twstock/alerts` | Taiwan Stock |
-| 4043 | `GET /studio/market/twstock/batch/<data_type>` | Taiwan Stock |
-| 4103 | `GET /studio/market/twstock/sector/overview` | Taiwan Stock |
-| 4215 | `GET /studio/market/twstock/sector/breadth` | Taiwan Stock |
-| 4266 | `GET /studio/market/twstock/sector/constituents/<slug>` | Taiwan Stock |
-| 4327 | `GET /studio/market/twstock/theme/overview` | Taiwan Stock |
-| 4422 | `GET /studio/market/twstock/theme/constituents/<slug>` | Taiwan Stock |
-| 4508 | `GET /studio/market/twstock/theme/<slug>/index` | Taiwan Stock |
-| 4572 | `GET /studio/market/twstock/chip_breadth/<scope>` | Taiwan Stock |
-| 4648 | `GET /studio/market/twstock/chip_breadth/<scope>/<slug>` | Taiwan Stock |
-| 4731 | `POST /studio/market/twstock/screener/run` | Taiwan Stock |
-| 4882 | `GET /studio/market/twmarket/index/<index_id>` | Taiwan Market (大盤) |
-| 4925 | `GET /studio/market/twmarket/turnover` | Taiwan Market (大盤) |
-| 4968 | `GET /studio/market/twmarket/institutional` | Taiwan Market (大盤) |
-| 5012 | `GET /studio/market/twmarket/margin` | Taiwan Market (大盤) |
-| 5055 | `GET /studio/market/twmarket/margin_maintenance` | Taiwan Market (大盤) |
-| 5109 | `GET /studio/market/twmarket/dividend_points` | Taiwan Market (大盤) |
-| 5171 | `GET /studio/market/twfutures/ohlcv/<symbol>/<schema>` | Taiwan Futures & Options |
-| 5257 | `GET /studio/market/twfutures/ohlcv/symbols` | Taiwan Futures & Options |
-| 5285 | `GET /studio/market/twfutures/ohlcv/<symbol>/export/<year>` | Taiwan Futures & Options |
-| 5338 | `GET /studio/market/twfutures/bid_ask_vol/<symbol>` | Taiwan Futures & Options |
-| 5394 | `GET /studio/market/twfutures/daily/<futures_id>` | Taiwan Futures & Options |
-| 5449 | `GET /studio/market/twfutures/stock_futures/list` | Taiwan Futures & Options |
-| 5507 | `GET /studio/market/twfutures/stock_futures/liquidity_ranking` | Taiwan Futures & Options |
-| 5563 | `GET /studio/market/twfutures/stock_futures/batch/daily` | Taiwan Futures & Options |
-| 5603 | `GET /studio/market/twfutures/institutional/<futures_id>` | Taiwan Futures & Options |
-| 5660 | `GET /studio/market/twfutures/large_traders/<futures_id>` | Taiwan Futures & Options |
-| 5711 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>` | Taiwan Futures & Options |
-| 5786 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>/history` | Taiwan Futures & Options |
-| 5847 | `GET /studio/market/twfutures/option/institutional/<option_id>` | Taiwan Futures & Options |
-| 5884 | `GET /studio/market/twfutures/option/large_traders/<option_id>` | Taiwan Futures & Options |
-| 5922 | `GET /studio/market/twfutures/option/pcr` | Taiwan Futures & Options |
-| 5970 | `GET /studio/market/twfutures/carrying_cost/<identity>` | Taiwan Futures & Options |
-| 6071 | `GET /studio/market/db/ohlcv/<dataset>/<symbol>/<schema>` | Commodities |
-| 6132 | `GET /studio/market/anue/economic_calendar` | Macro |
+| 2959 | `GET /studio/market/twstock/market_value/<stock_id>` | Taiwan Stock |
+| 2994 | `GET /studio/market/twstock/market_value/all` | Taiwan Stock |
+| 3074 | `GET /studio/market/twstock/per/<stock_id>` | Taiwan Stock |
+| 3121 | `GET /studio/market/twstock/financials/<stock_id>` | Taiwan Stock |
+| 3169 | `GET /studio/market/twstock/balance_sheet/<stock_id>` | Taiwan Stock |
+| 3202 | `GET /studio/market/twstock/cashflow/<stock_id>` | Taiwan Stock |
+| 3257 | `GET /studio/market/twstock/monthly_revenue/<stock_id>` | Taiwan Stock |
+| 3309 | `GET /studio/market/twstock/ratios/<stock_id>` | Taiwan Stock |
+| 3398 | `GET /studio/market/twstock/dividend/<stock_id>` | Taiwan Stock |
+| 3462 | `GET /studio/market/twstock/news/<stock_id>` | Taiwan Stock |
+| 3513 | `GET /studio/market/twstock/institutional/<stock_id>` | Taiwan Stock |
+| 3568 | `GET /studio/market/twstock/margin/<stock_id>` | Taiwan Stock |
+| 3623 | `GET /studio/market/twstock/shareholding/<stock_id>` | Taiwan Stock |
+| 3668 | `GET /studio/market/twstock/foreign_shareholding/<stock_id>` | Taiwan Stock |
+| 3716 | `GET /studio/market/twstock/gov_bank/<stock_id>` | Taiwan Stock |
+| 3763 | `GET /studio/market/twstock/lending/<stock_id>` | Taiwan Stock |
+| 3808 | `GET /studio/market/twstock/broker/search` | Taiwan Stock |
+| 3844 | `GET /studio/market/twstock/broker/stock/<stock_id>` | Taiwan Stock |
+| 3899 | `GET /studio/market/twstock/broker/trader/<trader_id>` | Taiwan Stock |
+| 3936 | `GET /studio/market/twstock/alerts` | Taiwan Stock |
+| 4044 | `GET /studio/market/twstock/batch/<data_type>` | Taiwan Stock |
+| 4104 | `GET /studio/market/twstock/sector/overview` | Taiwan Stock |
+| 4216 | `GET /studio/market/twstock/sector/breadth` | Taiwan Stock |
+| 4267 | `GET /studio/market/twstock/sector/constituents/<slug>` | Taiwan Stock |
+| 4328 | `GET /studio/market/twstock/theme/overview` | Taiwan Stock |
+| 4423 | `GET /studio/market/twstock/theme/constituents/<slug>` | Taiwan Stock |
+| 4509 | `GET /studio/market/twstock/theme/<slug>/index` | Taiwan Stock |
+| 4573 | `GET /studio/market/twstock/chip_breadth/<scope>` | Taiwan Stock |
+| 4649 | `GET /studio/market/twstock/chip_breadth/<scope>/<slug>` | Taiwan Stock |
+| 4732 | `POST /studio/market/twstock/screener/run` | Taiwan Stock |
+| 4883 | `GET /studio/market/twmarket/index/<index_id>` | Taiwan Market (大盤) |
+| 4926 | `GET /studio/market/twmarket/turnover` | Taiwan Market (大盤) |
+| 4969 | `GET /studio/market/twmarket/institutional` | Taiwan Market (大盤) |
+| 5013 | `GET /studio/market/twmarket/margin` | Taiwan Market (大盤) |
+| 5056 | `GET /studio/market/twmarket/margin_maintenance` | Taiwan Market (大盤) |
+| 5110 | `GET /studio/market/twmarket/dividend_points` | Taiwan Market (大盤) |
+| 5172 | `GET /studio/market/twfutures/ohlcv/<symbol>/<schema>` | Taiwan Futures & Options |
+| 5258 | `GET /studio/market/twfutures/ohlcv/symbols` | Taiwan Futures & Options |
+| 5286 | `GET /studio/market/twfutures/ohlcv/<symbol>/export/<year>` | Taiwan Futures & Options |
+| 5339 | `GET /studio/market/twfutures/bid_ask_vol/<symbol>` | Taiwan Futures & Options |
+| 5395 | `GET /studio/market/twfutures/daily/<futures_id>` | Taiwan Futures & Options |
+| 5450 | `GET /studio/market/twfutures/stock_futures/list` | Taiwan Futures & Options |
+| 5508 | `GET /studio/market/twfutures/stock_futures/liquidity_ranking` | Taiwan Futures & Options |
+| 5564 | `GET /studio/market/twfutures/stock_futures/batch/daily` | Taiwan Futures & Options |
+| 5604 | `GET /studio/market/twfutures/institutional/<futures_id>` | Taiwan Futures & Options |
+| 5661 | `GET /studio/market/twfutures/large_traders/<futures_id>` | Taiwan Futures & Options |
+| 5712 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>` | Taiwan Futures & Options |
+| 5787 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>/history` | Taiwan Futures & Options |
+| 5848 | `GET /studio/market/twfutures/option/institutional/<option_id>` | Taiwan Futures & Options |
+| 5885 | `GET /studio/market/twfutures/option/large_traders/<option_id>` | Taiwan Futures & Options |
+| 5923 | `GET /studio/market/twfutures/option/pcr` | Taiwan Futures & Options |
+| 5971 | `GET /studio/market/twfutures/carrying_cost/<identity>` | Taiwan Futures & Options |
+| 6072 | `GET /studio/market/db/ohlcv/<dataset>/<symbol>/<schema>` | Commodities |
+| 6133 | `GET /studio/market/anue/economic_calendar` | Macro |
 <!-- index:end -->
 <!-- regenerate (from the repo root): python3 - <<'EOF'
 import re
@@ -2818,7 +2818,7 @@ rows = requests.get(f"{BASE_URL}/studio/market/twstock/quote/all", headers=heade
 | Access | API plan or Blave Agent plan |
 | Rate limit | 500 / 5 min per key + per IP |
 | Data from | 2019-01 (backfilled per stock) |
-| Update | Intraday live bars; official correction after the close |
+| Update | Stocks once a day after the close; TAIEX intraday |
 
 **Parameters**
 
@@ -2837,7 +2837,7 @@ Max range per request (`end` − `start`): `1m` 31 d · `5m` 62 d · `15m` 93 d 
 
 | Field | Type | Unit | Description |
 |---|---|---|---|
-| `incomplete_before` | string | UTC ISO | Only when the range reaches today and today's bars are not complete yet: today's bars before this minute-start label may be missing or partial (the stock was not being tracked live from the 09:00 open). The post-close official correction fills the day and the field goes away. Absent = no known gap |
+| `incomplete_before` | string | UTC ISO | Stocks only, from the 09:00 Taipei open when the range reaches today and the answer has no bar of today yet: today's bars before this minute-start label may be missing. The after-close update writes the whole day and the field goes away. Absent = no known gap |
 | `ts` | string | UTC ISO | Bar open time (minute-start label); the 13:30 Taipei bar is the closing auction |
 | `open` / `high` / `low` / `close` | float | TWD | Prices |
 | `volume` | int | lots (張), not shares | Volume. `TAIEX` bars always carry `volume: 0` at every schema — the index has no volume, so none is served; do not read it as a turnover figure |
@@ -2864,12 +2864,12 @@ body = requests.get(f"{BASE_URL}/studio/market/twstock/minute/ohlcv/2330/1m", he
 ```
 
 **Notes**
-- Coverage is demand-driven: any listed stock can be queried. A stock with no minute data yet
-  answers `200` with `[]`; the query enrolls it for live tracking from that moment and queues its
-  deep history (2019-01 →), which backfills over the following days. Check `minute/ohlcv/symbols`
-  before requesting history.
-- A stock enrolled during the session has today's bars only from then on, flagged by
-  `incomplete_before`; the whole day is filled after the close.
+- Any listed stock can be queried. A stock with no minute data yet answers `200` with `[]`; the
+  query queues its deep history (2019-01 →), which backfills over the following days. Check
+  `minute/ohlcv/symbols` before requesting history.
+- A stock has no bars of today while the market trades: they arrive all at once after the close,
+  usually from about 16:10 Taipei and on some days not until about 22:00. Until then
+  `incomplete_before` is set. `TAIEX` bars update intraday.
 - A range with no data returns `200` with `[]`.
 - A still-forming bar is not returned; use `/quote/<stock_id>` for the live price.
 - Split long spans into chunks within the per-schema cap.
@@ -2950,7 +2950,8 @@ data = requests.get(f"{BASE_URL}/studio/market/twstock/kbar/2330", headers=heade
 **Notes**
 - Legacy — prefer `minute/ohlcv/<stock_id>/1m`. A listed stock with no minute data returns `[]`
   (this endpoint does not trigger seeding).
-- Today's bars are provisional intraday and replaced by official bars after ~16:10 Taipei.
+- A stock has no bars of today until after the close (usually from about 16:10 Taipei, on some
+  days not until about 22:00); `TAIEX` updates intraday.
 - Only ids covered by `minute/ohlcv/symbols` have data.
 
 ---
@@ -5177,7 +5178,7 @@ future_div = df[df["estimated"]].set_index("date")["points"]
 | Access | API plan or Blave Agent plan |
 | Rate limit | 500 / 5 min per key + per IP |
 | Data from | TXF 2011-01-03; MXF 2020-03-22 (1d); stock futures per contract |
-| Update | TXF / MXF near-real-time; stock futures currently paused |
+| Update | TXF / MXF near-real-time; stock futures once a day after the close |
 
 **Parameters**
 
@@ -5249,8 +5250,8 @@ def fetch_txf_chunked(schema, start, end, chunk_days=28):
   date from `ts` rather than assuming the timestamp is date-aligned.
 - TXF's start date holds for `1d` and intraday; MXF's is for `1d`. Stock futures start per contract
   — `CAF` has `1d` bars at least as early as 2016-09-18.
-- TXF / MXF bars update intraday. Stock-futures bars are currently paused: the series stops at
-  the last day stored and resumes once the after-close data job is live.
+- TXF / MXF bars update intraday. Stock-futures bars update once a day from about 17:00 Taipei,
+  through that day's 13:45 close; a night session arrives with the next trading day's update.
 
 ---
 
