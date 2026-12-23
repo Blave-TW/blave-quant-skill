@@ -103,21 +103,21 @@ moves lines (command in the comment under the table).
 | 5172 | `GET /studio/market/twfutures/ohlcv/<symbol>/<schema>` | Taiwan Futures & Options |
 | 5258 | `GET /studio/market/twfutures/ohlcv/symbols` | Taiwan Futures & Options |
 | 5286 | `GET /studio/market/twfutures/ohlcv/<symbol>/export/<year>` | Taiwan Futures & Options |
-| 5339 | `GET /studio/market/twfutures/bid_ask_vol/<symbol>` | Taiwan Futures & Options |
-| 5395 | `GET /studio/market/twfutures/daily/<futures_id>` | Taiwan Futures & Options |
-| 5450 | `GET /studio/market/twfutures/stock_futures/list` | Taiwan Futures & Options |
-| 5508 | `GET /studio/market/twfutures/stock_futures/liquidity_ranking` | Taiwan Futures & Options |
-| 5564 | `GET /studio/market/twfutures/stock_futures/batch/daily` | Taiwan Futures & Options |
-| 5604 | `GET /studio/market/twfutures/institutional/<futures_id>` | Taiwan Futures & Options |
-| 5661 | `GET /studio/market/twfutures/large_traders/<futures_id>` | Taiwan Futures & Options |
-| 5712 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>` | Taiwan Futures & Options |
-| 5787 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>/history` | Taiwan Futures & Options |
-| 5848 | `GET /studio/market/twfutures/option/institutional/<option_id>` | Taiwan Futures & Options |
-| 5885 | `GET /studio/market/twfutures/option/large_traders/<option_id>` | Taiwan Futures & Options |
-| 5923 | `GET /studio/market/twfutures/option/pcr` | Taiwan Futures & Options |
-| 5971 | `GET /studio/market/twfutures/carrying_cost/<identity>` | Taiwan Futures & Options |
-| 6072 | `GET /studio/market/db/ohlcv/<dataset>/<symbol>/<schema>` | Commodities |
-| 6133 | `GET /studio/market/anue/economic_calendar` | Macro |
+| 5341 | `GET /studio/market/twfutures/bid_ask_vol/<symbol>` | Taiwan Futures & Options |
+| 5397 | `GET /studio/market/twfutures/daily/<futures_id>` | Taiwan Futures & Options |
+| 5452 | `GET /studio/market/twfutures/stock_futures/list` | Taiwan Futures & Options |
+| 5510 | `GET /studio/market/twfutures/stock_futures/liquidity_ranking` | Taiwan Futures & Options |
+| 5566 | `GET /studio/market/twfutures/stock_futures/batch/daily` | Taiwan Futures & Options |
+| 5606 | `GET /studio/market/twfutures/institutional/<futures_id>` | Taiwan Futures & Options |
+| 5663 | `GET /studio/market/twfutures/large_traders/<futures_id>` | Taiwan Futures & Options |
+| 5714 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>` | Taiwan Futures & Options |
+| 5789 | `GET /studio/market/twfutures/retail_long_short_ratio/<futures_id>/history` | Taiwan Futures & Options |
+| 5850 | `GET /studio/market/twfutures/option/institutional/<option_id>` | Taiwan Futures & Options |
+| 5887 | `GET /studio/market/twfutures/option/large_traders/<option_id>` | Taiwan Futures & Options |
+| 5925 | `GET /studio/market/twfutures/option/pcr` | Taiwan Futures & Options |
+| 5973 | `GET /studio/market/twfutures/carrying_cost/<identity>` | Taiwan Futures & Options |
+| 6074 | `GET /studio/market/db/ohlcv/<dataset>/<symbol>/<schema>` | Commodities |
+| 6135 | `GET /studio/market/anue/economic_calendar` | Macro |
 <!-- index:end -->
 <!-- regenerate (from the repo root): python3 - <<'EOF'
 import re
@@ -2837,7 +2837,7 @@ Max range per request (`end` − `start`): `1m` 31 d · `5m` 62 d · `15m` 93 d 
 
 | Field | Type | Unit | Description |
 |---|---|---|---|
-| `incomplete_before` | string | UTC ISO | Stocks only, from the 09:00 Taipei open when the range reaches today and the answer has no bar of today yet: today's bars before this minute-start label may be missing. The after-close update writes the whole day and the field goes away. Absent = no known gap |
+| `incomplete_before` | string | UTC ISO | Stocks only, from the 09:00 Taipei open when the range reaches today and the answer has no bar of today yet: today's bars before this minute-start label may be missing. The after-close update writes the whole day and the field goes away. A stock that did not trade today gets no bar, so its field stays until midnight Taipei. Absent = no known gap |
 | `ts` | string | UTC ISO | Bar open time (minute-start label); the 13:30 Taipei bar is the closing auction |
 | `open` / `high` / `low` / `close` | float | TWD | Prices |
 | `volume` | int | lots (張), not shares | Volume. `TAIEX` bars always carry `volume: 0` at every schema — the index has no volume, so none is served; do not read it as a turnover figure |
@@ -2868,8 +2868,8 @@ body = requests.get(f"{BASE_URL}/studio/market/twstock/minute/ohlcv/2330/1m", he
   query queues its deep history (2019-01 →), which backfills over the following days. Check
   `minute/ohlcv/symbols` before requesting history.
 - A stock has no bars of today while the market trades: they arrive all at once after the close,
-  usually from about 16:10 Taipei and on some days not until about 22:00. Until then
-  `incomplete_before` is set. `TAIEX` bars update intraday.
+  from about 16:10 Taipei, on some days not until about 22:00. Until then `incomplete_before` is
+  set. `TAIEX` bars update intraday.
 - A range with no data returns `200` with `[]`.
 - A still-forming bar is not returned; use `/quote/<stock_id>` for the live price.
 - Split long spans into chunks within the per-schema cap.
@@ -2950,8 +2950,8 @@ data = requests.get(f"{BASE_URL}/studio/market/twstock/kbar/2330", headers=heade
 **Notes**
 - Legacy — prefer `minute/ohlcv/<stock_id>/1m`. A listed stock with no minute data returns `[]`
   (this endpoint does not trigger seeding).
-- A stock has no bars of today until after the close (usually from about 16:10 Taipei, on some
-  days not until about 22:00); `TAIEX` updates intraday.
+- A stock has no bars of today until after the close (from about 16:10 Taipei, on some days not
+  until about 22:00); `TAIEX` updates intraday.
 - Only ids covered by `minute/ohlcv/symbols` have data.
 
 ---
@@ -5292,14 +5292,14 @@ symbols = requests.get(f"{BASE_URL}/studio/market/twfutures/ohlcv/symbols", head
 | Access | API plan or Blave Agent plan |
 | Rate limit | 500 / 5 min per key + per IP |
 | Data from | 2011 (TXF) |
-| Update | Current year refreshed on download |
+| Update | Current year: TXF / MXF near-real-time; stock futures once a day |
 
 **Parameters**
 
 | Name | In | Type | Required | Default | Allowed / format | Description |
 |---|---|---|---|---|---|---|
 | `symbol` | path | string | yes | — | As `ohlcv/symbols` | Symbol |
-| `year` | path | int | yes | — | 2014 – current year | Calendar year |
+| `year` | path | int | yes | — | 2011 – current year | Calendar year |
 
 **Response** — `application/octet-stream`, a parquet file (`<SYMBOL>_<year>_1m.parquet`) with
 columns `ts`, `open`, `high`, `low`, `close`, `volume` (1m bars).
@@ -5309,7 +5309,7 @@ columns `ts`, `open`, `high`, `low`, `close`, `volume` (1m bars).
 | Status | Body | When |
 |---|---|---|
 | 400 | `{"error": "Invalid symbol. Allowed: [...]"}` | Symbol not covered |
-| 400 | `{"error": "Invalid year. Allowed: 2014-<current>"}` | Year out of range |
+| 400 | `{"error": "Invalid year. Allowed: 2011-<current>"}` | Year out of range |
 | 404 | `{"error": "no_data", "message": "No 1m data on disk for <symbol> in <year>"}` | No file |
 
 **Example**
@@ -5332,7 +5332,9 @@ bars_60m = (raw[["open", "high", "low", "close", "volume"]]
 - One request per year, zero server-side computation — resample locally.
 - Same near-month continuous series as `ohlcv/<symbol>/1m`, under the same settlement-day roll
   rule (no bars stamped 13:31–14:59 Taipei on monthly settlement day).
-- Past years' files are immutable; the current year's file is refreshed before download.
+- The file is sent as stored; a download does not refresh it. The current year's `TXF` / `MXF` file
+  grows while the market trades, a stock future's once a day from about 17:00 Taipei.
+- Past years' files can still be corrected; download again rather than keep an old copy for good.
 
 ---
 
