@@ -22,12 +22,14 @@ not a Hyperliquid fact.
 
 | Fact | Source |
 |---|---|
-| Blave takes two values: the **main account address** (`HYPERLIQUID_API_KEY`, `0x` + 40 hex) and an **API wallet private key** (`HYPERLIQUID_SECRET_KEY`, `0x` + 64 hex). Never the main wallet's private key. | [Blave] |
+| **The user never gives Blave a private key, neither the main wallet's nor an API wallet's.** The user's Blave machine makes the API wallet itself and keeps its key; the user approves it on Blave's signing page with their own browser wallet (`approveAgent`). Do not tell a user to create an API wallet on Hyperliquid and hand over its key. | [Blave] |
+| After that the machine's `.env` holds no key: `HYPERLIQUID_API_KEY` = the main account address, `HYPERLIQUID_SECRET_KEY` = `vault:` + the API wallet's address, a marker. Never write either by hand: a private key found there is refused and nothing is signed. | [Blave] |
 | An API wallet ("agent wallet") signs on behalf of the master account or any of its sub-accounts. | [D:nonces] |
 | API wallets are only used to sign; reads must use the **main account address** — the agent's address returns an empty result. | [D:nonces], [D:info] |
 | "The agent does not have permission to transfer or withdraw funds." | [SDK:examples/basic_agent.py] |
 | Withdrawals, `usdClassTransfer`, `approveAgent`, `approveBuilderFee` are user-signed actions (main wallet). `approveBuilderFee` "must be signed by the user's main wallet, not an agent/API wallet". | [SDK:signing.py], [D:builder-codes] |
-| Which other L1 actions an API wallet can sign (`vaultTransfer`, `subAccountTransfer`, `createSubAccount`, `updateIsolatedMargin`, `setReferrer`, `agentSetAbstraction`): no official list. | [unverified] |
+| An API wallet **can** sign `vaultTransfer` (at least 5 USDC, locked about 4 days) and `updateIsolatedMargin`. So a leaked API wallet key can move money into someone else's vault, close to a withdrawal: keep only trading money in the account, and revoke the API wallet on Hyperliquid if its key may have leaked. | [M:2026-12-19] testnet |
+| Whether it can sign `subAccountTransfer`, `createSubAccount`, `setReferrer`, `agentSetAbstraction`: no official list. | [unverified] |
 | `agentSendAsset` can be signed by an agent; "Destination must match the source address". `""` = the default USDC perp dex, `"spot"` = spot. | [D:exchange] |
 | An account can have 1 unnamed API wallet and up to 3 named ones, plus 2 named per sub-account. | [D:exchange] (`approveAgent.agentName`) |
 | A named API wallet can expire: append `valid_until {timestamp}` to the name; at most 180 days ahead. The default lifetime set by the Hyperliquid web app: | [D:exchange]; default [unverified] |
@@ -216,8 +218,11 @@ outer `err` or in `statuses`).
 | DEX abstraction (`"dexAbstraction"`, discontinued) | — (Blave: not supported) | [D:abstraction] |
 
 - `userAbstraction` documented values: `"unifiedAccount" | "portfolioMargin" | "disabled" | "default" | "dexAbstraction"`
-  [D:info]. A standard account answered `"disabled"` [M:2026-12-07]; when `"default"` appears: [unverified].
-- Unified equity = spot USDC + main-dex unrealized PnL: [unverified].
+  [D:info]. A standard account answered `"disabled"` [M:2026-12-07]. `"default"` is not explained in the docs; 27 of 27
+  funded accounts answering it (11 mainnet, 16 testnet) held margin as a standard one does [M:2026-12-23].
+- Unified equity = the USDC row's `total` in `spotClearinghouseState`. It already includes unrealized PnL and `hold`: do
+  not add either [M:2026-12-23]. `tokenToAvailableAfterMaintenance`, present only in a unified (or portfolio margin)
+  reply, is the room left above maintenance margin, not the available balance [M:2026-12-23].
 - Transfers: an API wallet can move collateral between its own spot and perp dexes with `agentSendAsset`
   [D:exchange]; `usdClassTransfer` (spot ↔ perp) is user-signed [D:exchange], [SDK:signing.py].
 - Out of reach of the perps view: HIP-3 dex balances and positions (`xyz:` coins) unless read per dex, vault
@@ -285,6 +290,9 @@ to 18 digits. Other ids are hashed (SHA-256, first 16 bytes) one way. [Blave]. T
 - [D:staking-referral] https://hyperliquid.gitbook.io/hyperliquid-docs/referrals/proposal-staking-referral-program
 - [SDK:…] https://github.com/hyperliquid-dex/hyperliquid-python-sdk at `8d8e554` (PyPI 0.24.1): `hyperliquid/exchange.py`,
   `hyperliquid/info.py`, `hyperliquid/utils/signing.py`, `examples/basic_agent.py`
+- [M:2026-12-23] measured by Blave on the public mainnet and testnet APIs (`userAbstraction`, `spotClearinghouseState`,
+  `clearinghouseState`, `portfolio`) over addresses taken from public recent trades, 2026-12-23
+- [M:2026-12-19] measured by Blave with its own testnet accounts, 2026-12-19
 - [M:2026-12-12] measured by Blave on the public mainnet API (`candleSnapshot`, `metaAndAssetCtxs`) and
   Binance `fapi/v1/klines` on 2026-12-12
 - [M:2026-12-07] measured by Blave on the public mainnet API (`meta`, `perpDexs`, `l2Book`, `userAbstraction`)
