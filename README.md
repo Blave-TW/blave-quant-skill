@@ -17,6 +17,7 @@ Quant infrastructure for AI agents — the data layer and exchange-trading refer
 13. **Gate.io** — Spot and USDT-settled perpetual futures trading on Gate.io
 14. **Bitunix** — USDT-M perpetual futures trading on Bitunix
 15. **StockCoin** — USDT perpetuals on US / KR stocks, ETFs and commodities on StockCoin (no spot); plus US stock perps on Binance, Bybit, BingX and Bitget
+16. **Hyperliquid** — USDC perpetuals on Hyperliquid; in Blave Agent, cloud machines only for now
 
 Official website: [https://blave.org](https://blave.org) | For more details, visit the [Blave Docs](https://blave.org/docs/en)
 
@@ -225,6 +226,10 @@ Add the following to your `.env` file:
 BITUNIX_API_KEY=YOUR_API_KEY
 BITUNIX_SECRET_KEY=YOUR_SECRET_KEY
 ```
+
+### Hyperliquid (Blave Agent)
+
+There is no key to create or paste. On the Blave web page, open the connect exchange box for your cloud machine and sign with MetaMask in a computer browser. The account mode on Hyperliquid must be **standard**. Never give anyone, or any agent, your wallet's private key.
 
 ---
 

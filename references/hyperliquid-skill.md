@@ -5,14 +5,28 @@
 Validator-operated USDC-margined linear perpetuals on Hyperliquid's own L1 (one-way positions only). Every
 action is signed locally with a secp256k1 key; there is no API key / secret pair and no IP whitelist.
 
-> **Status in Blave Agent: not available yet.** No shipped `lib/order_hyperliquid.py` / `lib/account_hyperliquid.py`
-> and no connect form yet; `lib/hl_sign.py` (signing only) exists. Do not hand-write Hyperliquid order code on a
-> user's machine. **Never ask for, accept, repeat, store or write to a file a Hyperliquid private key typed in
-> chat** — Hyperliquid will be connected only from the connect form. If a user pastes a `0x` + 64-hex string,
-> answer: "Hyperliquid can only be connected from the connect form. If that was your main wallet's private key,
-> treat it as leaked and move your funds to a new wallet."
-> **Do not tell the user to put Hyperliquid keys in `.env`, over SSH, or on the machine any other way** — tell them
-> Hyperliquid is not supported in Blave Agent yet.
+> **Status in Blave Agent: open on cloud machines.** Not on the desktop app yet: the libs there refuse every read and
+> order. Say so, and do not work around it.
+> - **Connect:** the user opens the 連接交易所 (connect exchange) box on the Blave web page, in a computer browser with
+>   the MetaMask extension, and signs there. A cloud machine whose `VERSION` is older than `2026-12-23-j` is updated
+>   first. The approval lasts 180 days; after that new orders and closes both fail until the user renews it in the
+>   Auto trading settings (「續期」 / Renew).
+> - **Trades:** main-dex USDC perpetuals, one-way. No spot, no other dex. Smallest order $10.
+> - **Account mode:** standard only (see *Account modes*). A unified account is refused at the connect with
+>   `MODE_UNSUPPORTED`: the user switches the mode on Hyperliquid, then connects again. Switching a connected account to
+>   unified makes reads and closes fail too.
+> - **No stop-loss or take-profit on the exchange.** Blave places none on Hyperliquid. A stop exists only in the
+>   strategy's code, is judged only when the strategy runs, and does nothing while the machine is off. Say this before a
+>   strategy with a stop goes live, and never say a stop is on the exchange.
+> - **Limit chase goes out as a market order for now.** Say so before the user picks it. TWAP has not been run on this
+>   venue yet.
+> - **Code:** use the shipped `lib/order_hyperliquid.py`, `lib/account_hyperliquid.py` and `fetch_hyperliquid_kline`
+>   (`lib/data.py`). Never hand-write Hyperliquid order code, and never wire an integration found on the internet.
+>
+> **Never ask for, accept, repeat, store or write to a file a Hyperliquid private key**, in chat, in `.env`, over SSH or
+> any other way. If a user pastes a `0x` + 64-hex string, answer: "Hyperliquid is connected only from the connect box.
+> If that was your main wallet's private key, treat it as leaked and move the funds to a new wallet."
+> Without a connected Blave Agent cloud machine this file is an API reference only: place no Hyperliquid order.
 
 **How to read this file.** Every fact carries its source in brackets; the keys are listed under *Sources* at the
 end. `[unverified]` = no official source and not measured yet — do not rely on it. `[Blave]` = a Blave design rule,
@@ -75,9 +89,9 @@ signature = {"r": hex, "s": hex, "v": 27 | 28}  # secp256k1 over the EIP-712 dig
   rebuilt from the action [D:signing].
 - Numbers: `float_to_wire` formats with 8 decimals, refuses values that would round, then normalizes
   (`1670.10000000` → `"1670.1"`) [SDK:signing.py].
-- `lib/hl_sign.py` is the signer the future `lib/order_hyperliquid.py` will use (standard library only; checked
-  against the SDK's test vectors and an 80-action fixture from SDK `8d8e554`, `tests/check_hl_sign.py`). Until
-  Hyperliquid is supported in Blave Agent, do not call it [Blave].
+- `lib/hl_sign.py` is the signer `lib/order_hyperliquid.py` uses (standard library only; checked against the SDK's
+  test vectors and an 80-action fixture from SDK `8d8e554`, `tests/check_hl_sign.py`). Do not call it directly: orders
+  go through `lib/order_hyperliquid.py` [Blave].
 
 ## Endpoints
 
@@ -144,10 +158,16 @@ Order error strings [D:errors]:
 | Oracle | `Order price too far from oracle` |
 | PerpMaxPosition | `Order would cause position to exceed margin tier limit at current leverage` |
 
-Not documented, to be measured on testnet before Blave relies on them — all **[unverified]**: the reply when
-`expiresAfter` has passed; a `noop` on an already-used nonce; a nonce below the lowest of the 100 kept; the
-address rate-limit refusal; an order whose builder fee exceeds the user's approval (and whether it comes back in the
-outer `err` or in `statuses`).
+Not documented, measured on testnet [M:2026-12-19]:
+
+| Case | Reply |
+|---|---|
+| `expiresAfter` has passed | `Action already expired…` |
+| A nonce already received (a `noop` too) | `Invalid nonce: duplicate nonce <n>` |
+| A nonce below the lowest of the 100 kept | `Invalid nonce: nonce too low…` |
+| Builder fee not approved | `Builder fee has not been approved.` in `statuses` |
+
+Still **[unverified]**: the address rate-limit refusal; an order whose builder fee is above an existing approval.
 
 `orderStatus` terminal values include `filled`, `canceled`, `triggered`, `rejected`, `marginCanceled`,
 `reduceOnlyCanceled`, `siblingFilledCanceled`, `delistedCanceled`, `liquidatedCanceled`, `scheduledCancel`,
@@ -167,7 +187,7 @@ outer `err` or in `statuses`).
 | Positions are one-way only (`assetPositions[].type` = `"oneWay"`); closes still go reduce-only. | [D:info-perps]; [Blave] |
 | A plain (not reduce-only) order larger than the position flips it — Blave never counts "towards zero" as reduce. | [Blave] |
 | cloid: optional 128-bit hex string, `0x` + 32 hex; `orderStatus` takes an oid or a cloid; `cancelByCloid` cancels by it. | [D:exchange], [D:info] |
-| Resending the same cloid (while resting / after fill): | [unverified] |
+| A cloid is neither unique nor a duplicate guard: the same one is accepted again while the first order rests, after it filled and after it was cancelled, and lookup or cancel by cloid reaches only the newest. Query and cancel by oid when it is known. | [M:2026-12-19] testnet |
 | Max open orders: 1000, +1 per 5M USDC volume, cap 5000; at ≥1000 open, new reduce-only and trigger orders are rejected. | [D:rate-limits] |
 | Max order value: market $30M (max leverage ≥25), $5M ([20,25)), $2M ([10,20)), else $500k; limit = 10× market. | [D:contract-specs] |
 | Delisting: positions settle at the 1-hour TWAP oracle price before the vote time, open orders are cancelled, no new orders. | [D:delisting] |
@@ -179,8 +199,8 @@ outer `err` or in `statuses`).
 - Price: at most 5 significant figures and at most `6 − szDecimals` decimals for perps (`8 − szDecimals` spot);
   integer prices are always valid (`123456` ok, `12345.6` not) [D:tick].
 - Size: rounded to the coin's `szDecimals` from `meta` [D:tick]. BTC `szDecimals` 5 [D:info-perps], [M:2026-12-07].
-- Minimum order value: $10 (`MinTradeNtl`) [D:errors]. What a reduce-only close of a remainder below $10 does:
-  [unverified].
+- Minimum order value: $10 (`MinTradeNtl`) [D:errors]. `lib/order_hyperliquid.py` sends a close
+  below $10 only when it takes the whole position off; a smaller part-close is not sent [Blave].
 - Contract: 1 unit of the underlying; oracle in USDT, collateral USDC (quanto); PURR and HYPE oracles in USDC;
   funding every hour; no expiry [D:contract-specs].
 
@@ -193,9 +213,9 @@ outer `err` or in `statuses`).
 | Nonces are per signer (the API wallet when an API wallet signs): sub-accounts signed by one API wallet share its nonce set. | [D:nonces] |
 | Suggested: an atomic counter per process, fast-forwarded to current ms. | [D:nonces] |
 | `expiresAfter` (ms): after it the action is rejected; an action cancelled for a stale `expiresAfter` costs 5× the address rate limit; user-signed actions do not support it. | [D:exchange] |
-| Which clock `expiresAfter` is compared with (block time or the API server's), and what `l2Book.time` is: not documented. | [unverified] |
+| `expiresAfter` is compared with block time; `l2Book.time` is a snapshot about 1 s behind it. | [M:2026-12-19] testnet |
 | `noop` marks its nonce used — "a more effective way to cancel in-flight orders than the cancel action". | [D:exchange] |
-| Whether an action rejected as expired still consumes its nonce: | [unverified] |
+| An action rejected as expired still consumes its nonce: sent again under it, the reply is `Invalid nonce: duplicate nonce <n>`. "Duplicate" means received, not filled. | [M:2026-12-19] testnet |
 | `l2Book.time` vs local receipt: −199 to +83 ms over 10 calls; two calls ~260 ms apart returned the same `time` (a cached snapshot). | [M:2026-12-07] |
 | Blave: nonce = ms of the estimated Hyperliquid time under a per-machine file lock; every L1 action carries `expiresAfter` = estimated Hyperliquid time + 60 s; duplicate-fill decisions only from the `noop` outcome on the same nonce, never from "cloid not found". | [Blave] |
 
@@ -212,7 +232,7 @@ outer `err` or in `statuses`).
 
 | Mode (`userAbstraction` reply) | Equity | Source |
 |---|---|---|
-| Unified (`"unifiedAccount"`, "recommended for most users"): one balance per asset across spot and every perp dex | spot clearinghouse; per-dex perp states "not meaningful" | [D:abstraction] |
+| Unified (`"unifiedAccount"`, "recommended for most users"): one balance per asset across spot and every perp dex | spot clearinghouse; per-dex perp states "not meaningful" (Blave: not open yet, refused at the connect) | [D:abstraction] |
 | Standard / manual: separate perp and spot, each dex separate | main dex `clearinghouseState.marginSummary.accountValue` | [D:abstraction], [D:info-perps] |
 | Portfolio margin (`"portfolioMargin"`) | — (Blave: not supported) | [D:abstraction] |
 | DEX abstraction (`"dexAbstraction"`, discontinued) | — (Blave: not supported) | [D:abstraction] |
@@ -235,8 +255,9 @@ outer `err` or in `statuses`).
   1000× units: `kPEPE` ↔ Binance `1000PEPEUSDT` [Blave], [M:2026-12-07].
 - Of the 6 listed `k` coins, 5 map to a Binance `1000…USDT`; **`kNEIRO` does not** (Binance lists `NEIROUSDT`)
   [M:2026-12-07].
-- Blave refuses an entry when Hyperliquid's mark and Binance's last price differ by more than 5% (exits always go
-  through); a coin not listed on Binance cannot be entered [Blave].
+- For a strategy that does not run on Hyperliquid's own bars, Blave refuses an entry when Hyperliquid's and Binance's
+  mark prices differ by more than 5%, or when Binance does not list that symbol; exits always go through. With
+  `fetch_hyperliquid_kline` bars neither check applies [Blave].
 - Main dex 2026-12-07: 235 perps, 56 delisted (`isDelisted`), 7 `k` coins; BTC max leverage 40; 11 HIP-3 dexes
   [M:2026-12-07].
 
@@ -244,8 +265,8 @@ outer `err` or in `statuses`).
 
 Blave's order ids are `rc` + 18 digits. On Hyperliquid: cloid = `0x` + an 8-byte Blave marker (16 hex) + the 18-digit
 integer as 8 bytes big-endian (16 hex); read back, a cloid with the marker becomes `rc` + the integer zero-padded
-to 18 digits. Other ids are hashed (SHA-256, first 16 bytes) one way. [Blave]. The marker value is fixed with
-`lib/order_hyperliquid.py`: [unverified — not chosen yet].
+to 18 digits. Other ids are hashed (SHA-256, first 16 bytes) one way. [Blave]. The marker is
+`626c6176655f6964` (`CLOID_MARK` in `lib/order_hyperliquid.py`) [Blave].
 
 ## Builder codes (fee attribution)
 
@@ -266,7 +287,7 @@ to 18 digits. Other ids are hashed (SHA-256, first 16 bytes) one way. [Blave]. T
 | Whether `normalTpsl` TP/SL children that went out with a builder charge the builder fee when they trigger: | [unverified] |
 | Whether an already-placed trigger order with a builder still fills after the approval is revoked: | [unverified] |
 | Revoking by approving `"0%"`: | [unverified] |
-| Blave's builder address and rate | not published yet [Blave] |
+| Blave sends no builder code today: no builder address is set in `lib/order_hyperliquid.py`. The next row applies once one is. | [Blave] |
 | Blave: an action that carries a stop-loss or take-profit (`normalTpsl`, `positionTpsl`, a lone trigger order) goes **without** builder as a whole; entries, reductions and closes without TP/SL carry it. Without a sufficient approval, orders go without builder. | [Blave] |
 
 ## Sources
