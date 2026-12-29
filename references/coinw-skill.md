@@ -7,7 +7,7 @@ CoinW USDT-margined perpetuals. Official docs: `https://www.coinw.com/api-doc/`.
 Endpoints and fields come from the docs (read 2026-12-23). **Measured** = seen on the public endpoints, or on a live
 account in December 2026: SOL, a few contracts, merged layout, in cross margin and, for orders, closes, stops and the balance, in
 isolated margin too. Every other statement is the docs' word; the split layout is not measured.
-**Not every live-account check of Blave's shipped libs has passed yet.**
+Blave's shipped libs passed their live-account checks on that account.
 On a Blave Agent machine use those libs (below), never hand-written calls.
 
 ## Broker Attribution
