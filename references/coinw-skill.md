@@ -68,10 +68,11 @@ takes is not verified. The signature is in the URL there: never print the URL of
 | Funding | **no endpoint** | cannot be read; money there looks missing |
 
 **Equity in cross margin (measured, against the app):** `availableUsdt + Σ profitUnreal`. `availableUsdt` already holds the
-margin positions use: adding `alMargin` counts it twice. What can still be used is `availableMargin` =
-`availableUsdt + crossUnPnl - alMargin`. **In isolated margin** it is
-`availableUsdt + alMargin + alFreeze + Σ profitUnreal`: measured by the money adding up before and after opening, and while an
-order rests. Not measured: where `alFreeze` goes in cross margin while an order rests. The transfer endpoints move money between spot
+margin positions use: adding `alMargin` counts it twice. In cross margin, what can still be used is
+`availableMargin` = `availableUsdt + crossUnPnl - alMargin`.
+**Equity in isolated margin:** `availableUsdt + alMargin + alFreeze + Σ profitUnreal` (measured by the money adding up
+before and after opening, and while an order rests). There what can still be used is `availableUsdt` itself: margin in
+use is already out of it (measured once). Not measured: where `alFreeze` goes in cross margin while an order rests. The transfer endpoints move money between spot
 and funding (`spotWealthTransfer`) and between master and sub-accounts; **none reaches futures**, so the user moves
 money into futures in the CoinW app. `POST /api/v1/private?command=spotWealthTransfer` (spot signature, 1 call / s) takes
 `accountType` and `targetAccountType` (`SPOT` / `WEALTH`), `bizType` (`WEALTH_TO_SPOT` / `SPOT_TO_WEALTH`), `coinCode`, `amount`.
