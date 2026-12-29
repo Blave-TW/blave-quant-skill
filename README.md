@@ -18,6 +18,7 @@ Quant infrastructure for AI agents — the data layer and exchange-trading refer
 14. **Bitunix** — USDT-M perpetual futures trading on Bitunix
 15. **StockCoin** — USDT perpetuals on US / KR stocks, ETFs and commodities on StockCoin (no spot); plus US stock perps on Binance, Bybit, BingX and Bitget
 16. **Hyperliquid** — USDC perpetuals on Hyperliquid; in Blave Agent, on cloud machines and in the desktop app (0.2.8 or newer)
+17. **CoinW** — USDT-margined perpetual futures trading on CoinW
 
 Official website: [https://blave.org](https://blave.org) | For more details, visit the [Blave Docs](https://blave.org/docs/en)
 
@@ -28,7 +29,7 @@ This skill is **documentation only** — it contains no executable code, scripts
 - All files are plain Markdown (`.md`)
 - No `package.json`, no scripts, no dependencies
 - All API calls are made directly by your agent — this skill only provides the instructions
-- Your API keys stay in your local `.env` file. This skill contains no executable code and does not transmit keys itself — however, following the instructions will cause your agent to send keys to Blave, BitMart, OKX, Bybit, BingX, Bitget, Binance, Bitfinex, KuCoin, Gate.io, Bitunix and StockCoin APIs when making calls. We recommend using API keys with minimum required permissions and enabling IP whitelisting where possible.
+- Your API keys stay in your local `.env` file. This skill contains no executable code and does not transmit keys itself — however, following the instructions will cause your agent to send keys to Blave, BitMart, OKX, Bybit, BingX, Bitget, Binance, Bitfinex, KuCoin, Gate.io, Bitunix, CoinW and StockCoin APIs when making calls. We recommend using API keys with minimum required permissions and enabling IP whitelisting where possible.
 - API request signing (HMAC-SHA256) is performed by your agent in code — the reference docs include `openssl`/`curl` shell examples for illustration only. No local shell tools are required by this skill.
 
 You can inspect the full source at: [https://github.com/Blave-TW/blave-quant-skill](https://github.com/Blave-TW/blave-quant-skill)
@@ -225,6 +226,26 @@ Add the following to your `.env` file:
 ```
 BITUNIX_API_KEY=YOUR_API_KEY
 BITUNIX_SECRET_KEY=YOUR_SECRET_KEY
+```
+
+### CoinW API
+
+#### 1. Create Your CoinW API Key
+
+1. Register at **[https://www.coinw.com/](https://www.coinw.com/)** (if you don't have an account). The merged position layout is required; split positions are not supported by Blave Agent
+2. Go to **API Management** and create a key. A new key is read-only
+3. Enable permissions: **Futures trade** (do NOT enable Withdraw)
+4. Save your credentials:
+   - **API Key**
+   - **Secret Key** (shown for a limited time — save it immediately)
+
+#### 2. Add CoinW Credentials
+
+Add the following to your `.env` file:
+
+```
+COINW_API_KEY=YOUR_API_KEY
+COINW_SECRET_KEY=YOUR_SECRET_KEY
 ```
 
 ### Hyperliquid (Blave Agent)

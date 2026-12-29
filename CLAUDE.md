@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This repo contains one skill covering eighteen capabilities:
+This repo contains one skill covering nineteen capabilities:
 1. **Blave** — Agent calls the Blave REST API directly for crypto market alpha data, Taiwan stock data, and Hyperliquid top trader tracking
 2. **CME / ICE Futures** — Agent fetches WTI crude (CL), gold (GC), and Brent crude (BRN) OHLCV from 2010 via Blave API
 3. **Taiwan Futures** — Agent fetches TXF (台指期近月連續) OHLCV (1d and intraday from 2011-01-03) via Blave API `GET /studio/market/twfutures/ohlcv/TXF/<schema>`; schemas 1d/1m/5m/15m/30m/60m
@@ -23,6 +23,7 @@ This repo contains one skill covering eighteen capabilities:
 16. **StockCoin** — Agent calls the StockCoin OpenAPI for USDT perpetuals on US / KR stocks, ETFs and commodities (no spot); US stock perps on other venues → `references/stock-perps.md`
 17. **Bitunix** — Agent calls the Bitunix OpenAPI for USDT-M perpetual futures trading (one-way and hedge, cross and isolated; no spot orders)
 18. **Hyperliquid** — Agent trades main-dex USDC perpetuals through Blave Agent's shipped libs, on cloud machines and in the desktop app (0.2.8 or newer); connected with a wallet signature, never with a key
+19. **CoinW** — Agent calls the CoinW API for USDT-margined perpetual futures trading (no spot orders)
 
 No CLI or wrapper involved. All API calls are made directly by the agent.
 
@@ -40,6 +41,7 @@ No CLI or wrapper involved. All API calls are made directly by the agent.
 - `GATE_API_KEY`, `GATE_SECRET_KEY` — Gate.io API auth
 - `STOCKCOIN_API_KEY`, `STOCKCOIN_SECRET_KEY` — StockCoin API auth (FUTURES-type key)
 - `BITUNIX_API_KEY`, `BITUNIX_SECRET_KEY` — Bitunix API auth
+- `COINW_API_KEY`, `COINW_SECRET_KEY` — CoinW API auth
 - Hyperliquid — nothing to fill: the connect box (web page or desktop app) writes its two values, and neither is a key
 
 ## Files
@@ -78,6 +80,7 @@ No CLI or wrapper involved. All API calls are made directly by the agent.
 | `references/gateio-skill.md` | Gate.io spot + futures overview — auth, broker channel header, operation flow, quick reference |
 | `references/gateio-api-reference.md` | Gate.io spot + futures full endpoints, Python signature + broker channel header |
 | `references/bitunix-skill.md` | Bitunix USDT-M perps — auth/signature, all wallets + transfer, side table (one-way / hedge), margin modes, orders, position TP/SL, fund flows, error codes, Blave Agent shipped libs, field-verified lessons (no attribution) |
+| `references/coinw-skill.md` | CoinW USDT perps — auth/signature (two kinds), wallets, contracts sizing, closing by position id, the settlement pause, order lists, SL/TP, error codes, unknown outcomes (no attribution) |
 | `references/stockcoin-skill.md` | StockCoin perps — auth/signature, wallets, contracts sizing, hedge-mode sides, orders, STOP SL/TP, error codes, field-verified lessons (no attribution) |
 | `references/stock-perps.md` | US stock perps across Binance / Bybit / BingX / Bitget / StockCoin — venue names, same-ticker collisions, stock-perp agreement, BingX status 25 |
 | `references/twse-skill.md` | 停復牌狀態 + 全市場 PE 批次掃描（Blave API 沒有對應端點時才用）— 快速參考 |
@@ -213,6 +216,14 @@ Futures base URL: `https://fapi.bitunix.com` | Spot base URL: `https://openapi.b
 Signature: `SHA256(SHA256(nonce + timestamp + api_key + sorted_query + body) + secret)` → hex
 Headers: `api-key`, `nonce`, `timestamp`, `sign`
 Broker attribution: none (Bitunix has no broker id)
+
+## CoinW
+
+Base URL: `https://api.coinw.com` | Symbols: `BTC` | Size: whole contracts of `oneLotSize` coins
+
+Signature: `Base64(HMAC-SHA256(secret, timestamp + METHOD + path + ("?" + query | body)))`
+Headers: `sign`, `api_key`, `timestamp`
+Broker attribution: none (`thirdAppId` is for CoinW's broker partners; Blave has none)
 
 ## TWSE / TPEX — 台股市場查詢
 
