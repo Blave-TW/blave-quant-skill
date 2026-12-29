@@ -5,7 +5,7 @@
 CoinW USDT-margined perpetuals. Official docs: `https://www.coinw.com/api-doc/`. No testnet found.
 
 Endpoints and fields come from the docs (read 2026-12-23). **Measured** = seen on the public endpoints, or on a live
-account in December 2026: SOL, a few contracts, merged layout, in cross margin and, for orders, closes and stops, in
+account in December 2026: SOL, a few contracts, merged layout, in cross margin and, for orders, closes, stops and the balance, in
 isolated margin too. Every other statement is the docs' word; the split layout is not measured.
 **Not every live-account check of Blave's shipped libs has passed yet.**
 On a Blave Agent machine use those libs (below), never hand-written calls.
@@ -69,8 +69,9 @@ takes is not verified. The signature is in the URL there: never print the URL of
 
 **Equity in cross margin (measured, against the app):** `availableUsdt + Σ profitUnreal`. `availableUsdt` already holds the
 margin positions use: adding `alMargin` counts it twice. What can still be used is `availableMargin` =
-`availableUsdt + crossUnPnl - alMargin`. Not measured: isolated margin (the docs read as
-`availableUsdt + alMargin + alFreeze + Σ profitUnreal`), and where `alFreeze` goes while an order rests. The transfer endpoints move money between spot
+`availableUsdt + crossUnPnl - alMargin`. **In isolated margin** it is
+`availableUsdt + alMargin + alFreeze + Σ profitUnreal`: measured by the money adding up before and after opening, and while an
+order rests. Not measured: where `alFreeze` goes in cross margin while an order rests. The transfer endpoints move money between spot
 and funding (`spotWealthTransfer`) and between master and sub-accounts; **none reaches futures**, so the user moves
 money into futures in the CoinW app. `POST /api/v1/private?command=spotWealthTransfer` (spot signature, 1 call / s) takes
 `accountType` and `targetAccountType` (`SPOT` / `WEALTH`), `bizType` (`WEALTH_TO_SPOT` / `SPOT_TO_WEALTH`), `coinCode`, `amount`.
@@ -87,13 +88,16 @@ Closing is its own endpoint, by position id.
 |---|---|
 | Open | `POST /v1/perpum/order` `{"instrument": "BTC", "direction": "long"\|"short", "leverage": 5, "quantityUnit": 1, "quantity": "2", "positionModel": 0\|1, "positionType": "execute"\|"plan"\|"PostOnly"\|"IOC"\|"FOK", "openPrice": <limit only>, "thirdOrderId": "<your id>"}` |
 | Close | `DELETE /v1/perpum/positions` `{"id": "<position id>", "positionType": "execute", "closeNum": 2}` — or `"plan"` + `orderPrice` for a limit close. No client id, no post-only |
-| Cancel | `DELETE /v1/perpum/order` `{"id": "<order id>"}`; several: `DELETE /v1/perpum/batchOrders` `{"sourceIds": [...], "posType": "plan"}` — not for stops, see **Stops** |
+| Cancel | `DELETE /v1/perpum/order` `{"id": "<order id>"}`; several: `DELETE /v1/perpum/batchOrders` `{"sourceIds": [...], "posType": "plan"}` — not for stops, see **Stops**. After any cancel read the list again: code 0 is no proof |
 | SL / TP | `POST /v1/perpum/addTpsl` `{"id": <position id>, "instrument": "BTC", "priceType": 3, "stopFrom": 2, "stopType": 1, "closePiece": 2, "stopLossPrice": …, "stopProfitPrice": …}` — `priceType` 1 index / 2 last / 3 mark; `stopType` 1 fixed quantity (five per position at most) / 2 entire position (one). The reply has no id |
 
-- `quantityUnit` 0 = quote currency, **1 = contracts**, 2 = coins. Use 1: `contracts = floor(coins / oneLotSize)`.
+- `quantityUnit` 0 = quote currency, **1 = contracts**, 2 = coins. Use 1: `contracts = floor(coins / oneLotSize)`, with
+  `Decimal`, not floats (`0.3 / 0.1` floors to 2); 0 contracts = send nothing.
+- `positionType` of an entry: `execute` = market, `plan` = limit (not a trigger order). `positionModel` = the value `positions/type` gives.
 - **`leverage` is required on every order** and must equal what the contract's open position or order already has
   (9081 otherwise). No endpoint tells what the user set in the app. Ask, or say which one you use.
-- An order id in the reply means accepted, **not filled**. Read the fill from the lists below.
+- An order id in the reply means accepted, **not filled**. Read the fill from the lists below. Lists and positions lag by
+  1–2 s (measured, a quiet market): read again for a few seconds; an empty list is no reason to send again.
 - Do not assume a repeated `thirdOrderId` is refused.
 - **Codes 1 and 500, 429 and a lost answer do not mean "not executed".** Read the position and the order lists before
   anything else; never resend.
@@ -111,7 +115,7 @@ orders nor closes. Send nothing from about 15 s before to 60 s after.
 | Unfilled orders | `GET /v1/perpum/order?positionType=plan\|execute`, `GET /v1/perpum/orders/open?instrument=&positionType=plan\|planTrigger\|moveStopProfitLoss` | one call per type |
 | Filled orders, 7 days | `GET /v1/perpum/orders/history?instrument=&page=&pageSize=` | **filled only**, 10 rows unless asked, 5 calls / 2 s. **Measured:** the order id is `id` here and `orderId` in `orders/deals` |
 | Orders with none filled | `GET /v1/perpum/orders/deals?instrument=` | 3 days. **Measured:** a cancelled one is here as `cancelAll` without a filled count, **or on no list at all**, like a post-only CoinW dropped: missing does not prove "never arrived", check the position too |
-| Opens and closes of positions | `GET /v1/perpum/positions/history?instrument=` | `openId` = position, `liquidateBy` manual / stopLoss / stopProfit |
+| Opens and closes of positions | `GET /v1/perpum/positions/history?instrument=` | `openId` = position, `liquidateBy` manual / stopLoss / stopProfit; on an opening row it is the kind of the order, `PostOnly` for one (measured): do not count `manual` alone |
 | SL / TP | `GET /v1/perpum/TPSL?stopFrom=2&openId=<position id>` | |
 | Deposits, withdrawals | command `returnDepositsWithdrawals`, `symbol` required (20 at most) | `dest` on-chain or internal transfer |
 
@@ -127,8 +131,8 @@ trailing stop looks like.
 their quantities add up. **Cancel a stop with `DELETE /v1/perpum/order` `{"id": "<the stop's id>"}`**, one at a time: it was gone from
 `TPSL` a second later, three times out of three (`msg` is `"Success"`). `batchOrders`, with or without `posType: stopProfitLoss`, answers `code: 0`
 with an empty `msg` and leaves the stop standing; one fired 49 seconds after it. `POST /v1/perpum/updateTpsl` with the stop's `id` changed quantity and
-stop-loss price in place, the `id` kept; send both prices, since a take-profit left out is cleared. A quantity over
-the position is refused (9620) and the old stop is untouched. Stops placed with
+stop-loss price in place, the `id` kept: same body as `addTpsl`, but `id` is the stop's, not the position's. Send both prices, since a take-profit left out is cleared. A quantity over
+the position is refused (9620) and the old stop is untouched. **After a partial close a `stopType` 1 stop keeps its size** and may be larger than the position: change it with `updateTpsl`. Stops placed with
 `priceType` 3 fired on the mark price, not on the last trade (7 of 7, a quiet market). Cancelling answers 9012 once the stop has fired, is cancelled already, or never existed: it does not say which. A stop still standing when the position went flat was cancelled by CoinW itself in the same second, so a stop that
 reads cancelled afterwards does not show that a cancel request worked. Read `TPSL` again after a cancel, and place no replacement while the old one is still listed. The close
 a stop makes is in `orders/history` with `liquidateBy: stopLoss` and `fromOrderId` = the stop's `id`.
@@ -176,8 +180,8 @@ layout not supported. No bars: strategies use another venue's.
 
 ## Operation Flow
 
-1. Read `positions/type`; stop on the split layout unless the user knows one symbol can be several positions.
+1. Read `positions/type`; stop on the split layout; the user changes it to merged in the CoinW app (refused with 9042 while anything is open).
 2. Read the positions of the contract and its leverage.
 3. Show instrument, direction, contracts and their USDT value, leverage, margin mode → ask for **CONFIRM**.
-4. Send once. Read the fill from `orders/history`, then the position.
+4. Send once. Read the fill from `orders/history`, then the position; both lag by 1–2 s, so read again for a few seconds, never resend.
 5. No answer, or code 1 / 500: read first, say so, never resend.
