@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This repo contains one skill covering eighteen capabilities:
+This repo contains one skill covering seventeen capabilities:
 1. **Blave** — Agent calls the Blave REST API directly for crypto market alpha data, Taiwan stock data, and Hyperliquid top trader tracking
 2. **CME / ICE Futures** — Agent fetches WTI crude (CL), gold (GC), and Brent crude (BRN) OHLCV from 2010 via Blave API
 3. **Taiwan Futures** — Agent fetches TXF (台指期近月連續) OHLCV (1d and intraday from 2011-01-03) via Blave API `GET /studio/market/twfutures/ohlcv/TXF/<schema>`; schemas 1d/1m/5m/15m/30m/60m
@@ -18,11 +18,10 @@ This repo contains one skill covering eighteen capabilities:
 11. **Bitfinex** — Agent calls the Bitfinex API for spot, margin, and funding/lending
 12. **KuCoin** — Agent calls the KuCoin API for spot and futures/perpetual contract trading
 13. **Taiwan stock lookup/quote/PE** — Agent queries stock code/name lookup, daily quotes, PE/yield/PB via **Blave API** (`studio/market/twstock/list`, `/info`, `/price`, `/quote`, `/per`), NOT the raw TWSE/TPEX public API. That public API (no key required) is used only as a fallback for the two things Blave has no endpoint for: trading-halt status and a one-shot full-market PE/yield/PB scan
-14. **台股分點買賣超** — Agent calls Blave API `GET /studio/market/twstock/broker/stock/<stock_id>` (by stock) or `GET /studio/market/twstock/broker/trader/<trader_id>` (by broker branch) for daily buy/sell data; no CAPTCHA required
-15. **Gate.io** — Agent calls the Gate.io APIv4 for spot and USDT-settled perpetual futures trading
-16. **StockCoin** — Agent calls the StockCoin OpenAPI for USDT perpetuals on US / KR stocks, ETFs and commodities (no spot); US stock perps on other venues → `references/stock-perps.md`
-17. **Bitunix** — Agent calls the Bitunix OpenAPI for USDT-M perpetual futures trading (one-way and hedge, cross and isolated; no spot orders)
-18. **Hyperliquid** — Agent trades main-dex USDC perpetuals through Blave Agent's shipped libs, on cloud machines and in the desktop app (0.2.8 or newer); connected with a wallet signature, never with a key
+14. **Gate.io** — Agent calls the Gate.io APIv4 for spot and USDT-settled perpetual futures trading
+15. **StockCoin** — Agent calls the StockCoin OpenAPI for USDT perpetuals on US / KR stocks, ETFs and commodities (no spot); US stock perps on other venues → `references/stock-perps.md`
+16. **Bitunix** — Agent calls the Bitunix OpenAPI for USDT-M perpetual futures trading (one-way and hedge, cross and isolated; no spot orders)
+17. **Hyperliquid** — Agent trades main-dex USDC perpetuals through Blave Agent's shipped libs, on cloud machines and in the desktop app (0.2.8 or newer); connected with a wallet signature, never with a key
 
 No CLI or wrapper involved. All API calls are made directly by the agent.
 
@@ -46,7 +45,7 @@ No CLI or wrapper involved. All API calls are made directly by the agent.
 
 | File | Purpose |
 |---|---|
-| `SKILL.md` | Main skill doc — Safety Mode (CONFIRM), reference routing tables, Blave setup / limits / endpoint index, exchange-trading table (every exchange routes to its `references/` file), 台股查詢 and 分點買賣超 quick sections |
+| `SKILL.md` | Main skill doc — Safety Mode (CONFIRM), reference routing tables, Blave setup / limits / endpoint index, exchange-trading table (every exchange routes to its `references/` file), 台股查詢 quick section |
 | `references/blave-api.md` | Blave data API — single complete reference: every endpoint's parameters, defaults, response fields, errors, data start date, Python example (fixed per-endpoint block format); opens with an endpoint → line index — regenerate it (command in the comment under the table) whenever an edit moves lines |
 | `references/blave-indicator-guide.md` | Indicator interpretation guide — alpha value meanings, signals, combined analysis |
 | `references/bitmart-futures-skill.md` | BitMart Futures overview — auth levels, broker header, operation flow, order reference, error handling, spot ↔ futures transfer |
@@ -82,7 +81,6 @@ No CLI or wrapper involved. All API calls are made directly by the agent.
 | `references/stock-perps.md` | US stock perps across Binance / Bybit / BingX / Bitget / StockCoin — venue names, same-ticker collisions, stock-perp agreement, BingX status 25 |
 | `references/twse-skill.md` | 停復牌狀態 + 全市場 PE 批次掃描（Blave API 沒有對應端點時才用）— 快速參考 |
 | `references/twse-api-reference.md` | 同上，完整 API 參考：欄位說明、Python 範例、民國年轉換 |
-| `references/twse-bsr-reference.md` | 台股分點買賣超 — 工作流程與 Python 範例（端點規格見 `references/blave-api.md`） |
 | `references/twstock-fundamentals-reference.md` | 台股財報分析指南 — 財報／月營收 response schema、財務比率公式與 null 規則、注意股・處置股、因子計算、避免 lookahead |
 | `references/marketplace.md` | Blave Agent strategy marketplace API — browse, load purchased strategies, submit for sale, multi-strategy bundle, private strategies |
 

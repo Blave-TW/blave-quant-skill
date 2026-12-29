@@ -42,9 +42,9 @@ metadata:
 
 # Blave Quant Skill
 
-Quant infrastructure for AI agents. Capabilities: **Blave** market alpha data (including 台股日K), **CME / ICE Futures** OHLCV, **Taiwan Futures** OHLCV (TXF), **BitMart** trading, **OKX** trading, **Bybit** trading, **BingX** trading, **Bitget** trading, **Binance** trading, **Bitfinex** trading & funding, **KuCoin** trading, **Gate.io** trading, **Bitunix** trading (USDT-M perps), **Hyperliquid** trading (USDC perps; Blave Agent cloud machines and desktop app 0.2.8+), **StockCoin** trading (stock perps), **TWSE/TPEX** 台股查詢, **TWSE BSR** 分點資料.
+Quant infrastructure for AI agents. Capabilities: **Blave** market alpha data (including 台股日K), **CME / ICE Futures** OHLCV, **Taiwan Futures** OHLCV (TXF), **BitMart** trading, **OKX** trading, **Bybit** trading, **BingX** trading, **Bitget** trading, **Binance** trading, **Bitfinex** trading & funding, **KuCoin** trading, **Gate.io** trading, **Bitunix** trading (USDT-M perps), **Hyperliquid** trading (USDC perps; Blave Agent cloud machines and desktop app 0.2.8+), **StockCoin** trading (stock perps), **TWSE/TPEX** 台股查詢.
 
-**Keywords (zh ↔ en, so a request in either language lands on the right reference):** 籌碼集中度 Holder Concentration · 多空力道 Taker Intensity · 巨鯨警報 Whale Hunter · 擠壓動能 Squeeze Momentum · 市場方向 Market Direction · 資金稀缺 Capital Shortage · 板塊輪動 Sector Rotation · OI 失衡 OI Imbalance · Blave頂尖交易員 Top Trader Exposure · 市場情緒 Market Sentiment · 每幣爆倉 / 爆倉矩陣 liquidation by coin / exchange matrix · 多空比 long/short ratio · 未平倉量 open interest (table, per coin, history) · 主動買賣淨額 CVD · 現貨與永續 CVD spot vs perpetual CVD · CME 持倉報告 COT · kline (every Binance USDT perpetual incl. tokenized stocks, 1min from 2020-01) · 美股代幣／股票永續 US stock perps (Binance / Bybit / BingX / StockCoin names, stock-perp agreement) · alpha table · screener saved conditions · Hyperliquid leaderboard / positions · 台股日K / 現股分線 / 向後調整 / 三大法人 / 融資融券 / 股權持股分級表 / 綜合損益表 / 資產負債表 / 現金流量表 / 月營收 / 財務比率 financial ratios (ROE・毛利率・成長率・週轉率・自由現金流, 單季與近四季 TTM) / 股利事件 / 注意股・處置股 attention & disposition stocks (處置期間、分盤撮合分鐘數) / 市值排名（市場別、ETF 旗標、上市扣除 ETF 市值分母）/ 分點買賣超 / 本益比・殖利率・淨值比 / 台股板塊輪動 sector rotation（RS・動能四象限、板塊法人估值、上漲比例 breadth、成分股）/ 題材族群 concept themes（題材指數、成分股與入選理由）/ 法人買超家數比例 institutional buying breadth（題材・產業）/ 台股選股器 stock screener（估值・獲利・成長・財務體質・報酬・法人條件；負債權益比 debt/equity、EPS 成長波動） · 大盤加權指數 / 全市場成交量值 / 全市場三大法人 / 全市場融資融券 / 大盤融資維持率 margin maintenance ratio / 指數每日除息點數（含未來預估） · 台指期 TXF 日線與分線 / 選擇權 PCR / 法人持倉成本 / 散戶多空比 retail long/short ratio / 股票期貨清單與流動性排行 stock futures list & liquidity ranking · WTI `CL` / 黃金 `GC` / 布蘭特 `BRN` · 總經日曆 economic calendar.
+**Keywords (zh ↔ en, so a request in either language lands on the right reference):** 籌碼集中度 Holder Concentration · 多空力道 Taker Intensity · 巨鯨警報 Whale Hunter · 擠壓動能 Squeeze Momentum · 市場方向 Market Direction · 資金稀缺 Capital Shortage · 板塊輪動 Sector Rotation · OI 失衡 OI Imbalance · Blave頂尖交易員 Top Trader Exposure · 市場情緒 Market Sentiment · 每幣爆倉 / 爆倉矩陣 liquidation by coin / exchange matrix · 多空比 long/short ratio · 未平倉量 open interest (table, per coin, history) · 主動買賣淨額 CVD · 現貨與永續 CVD spot vs perpetual CVD · CME 持倉報告 COT · kline (every Binance USDT perpetual incl. tokenized stocks, 1min from 2020-01) · 美股代幣／股票永續 US stock perps (Binance / Bybit / BingX / StockCoin names, stock-perp agreement) · alpha table · screener saved conditions · Hyperliquid leaderboard / positions · 台股日K / 現股分線 / 向後調整 / 三大法人 / 融資融券 / 股權持股分級表 / 綜合損益表 / 資產負債表 / 現金流量表 / 月營收 / 財務比率 financial ratios (ROE・毛利率・成長率・週轉率・自由現金流, 單季與近四季 TTM) / 股利事件 / 注意股・處置股 attention & disposition stocks (處置期間、分盤撮合分鐘數) / 市值排名（市場別、ETF 旗標、上市扣除 ETF 市值分母）/ 本益比・殖利率・淨值比 / 台股板塊輪動 sector rotation（RS・動能四象限、板塊法人估值、上漲比例 breadth、成分股）/ 題材族群 concept themes（題材指數、成分股與入選理由）/ 法人買超家數比例 institutional buying breadth（題材・產業）/ 台股選股器 stock screener（估值・獲利・成長・財務體質・報酬・法人條件；負債權益比 debt/equity、EPS 成長波動） · 大盤加權指數 / 全市場成交量值 / 全市場三大法人 / 全市場融資融券 / 大盤融資維持率 margin maintenance ratio / 指數每日除息點數（含未來預估） · 台指期 TXF 日線與分線 / 選擇權 PCR / 法人持倉成本 / 散戶多空比 retail long/short ratio / 股票期貨清單與流動性排行 stock futures list & liquidity ranking · WTI `CL` / 黃金 `GC` / 布蘭特 `BRN` · 總經日曆 economic calendar.
 
 ## Safety Mode (MANDATORY — applies to every exchange)
 
@@ -91,7 +91,7 @@ This skill is a **data access layer**. When the user's request involves any of t
 | 台股財報：損益表、資產負債表、月營收（含 batch fetch） | `references/blave-api.md` (endpoints) · `references/twstock-fundamentals-reference.md` (analysis guide) |
 | 台股財務比率 Taiwan stock financial ratios (ROE, margins, growth, turnover, FCF — per quarter and TTM, single + batch) | `references/blave-api.md` (endpoints) · `references/twstock-fundamentals-reference.md` › *Financial Ratios* (formulas, units, null rules, lookahead) |
 | 台股注意股・處置股 Taiwan attention & disposition stocks (TWSE + TPEx announcements from 2001; disposal periods for excluding disposed stocks in a backtest) | `references/blave-api.md` (endpoint) · `references/twstock-fundamentals-reference.md` › *Attention & Disposition Stocks* (tables, semantics, backtest mask, point in time) |
-| 台股分點買賣超 (broker daily buy/sell by branch) | `references/blave-api.md` (endpoints) · `references/twse-bsr-reference.md` (workflow) |
+| 台股分點買賣超 (daily buy/sell by broker branch) | Discontinued on 2027-01-02 because of data-source licence limits; the endpoints answer 410 and there is no replacement. Use 三大法人 or 八大行庫 (`references/blave-api.md`) |
 | 台股板塊輪動・題材族群・法人買超家數比例 sector rotation, concept themes, institutional buying breadth; 台股選股器 stock screener | `references/blave-api.md` (endpoints) · `references/blave-indicator-guide.md` (RS quadrants, themes, breadth) |
 | 台指期散戶多空比 retail long/short ratio (`TMF` / `MTX` / `TX` not comparable); 股票期貨清單・流動性排行 | `references/blave-api.md` (endpoints) · `references/blave-indicator-guide.md` (散戶多空比) |
 | 法人台指期持倉成本 institutional carrying cost (外資/投信/自營商 TAIEX futures cost + PnL) | `references/blave-api.md` (endpoint) · `references/blave-indicator-guide.md` (method & limits) |
@@ -171,7 +171,7 @@ Add to `.env`: `blave_api_key=...` and `blave_secret_key=...` — the Blave Agen
 | Crypto › Raw data | `long_short_ratio/get_table` / `get_coin` (多空比), `oi_imbalance/get_table` / `get_coin` / `get_history` (未平倉量 — **not** the `oi_imbalance/get_overview_data` indicator), `taker_intensity/get_cvd_table` / `get_cvd_coin` (CVD 主動買賣淨額), `taker_intensity/get_cvd_spot_perp` (現貨與永續 CVD — Binance spot vs perpetual, 200 / hour per key), `cme_cot/get_latest` / `get_history` (CME 持倉報告 COT) |
 | Taiwan Stock › Market Data | `studio/market/twstock/list`, `info/<stock_id>`, `price/<stock_id>`, `price_adj/<stock_id>`, `quote/<stock_id>`, `quote?stock_ids=`, `quote/all`, `minute/ohlcv/<stock_id>/<schema>`, `minute/ohlcv/symbols`, `kbar/<stock_id>` (legacy) |
 | Taiwan Stock › Fundamentals | `market_value/<stock_id>`, `market_value/all`, `per/<stock_id>`, `financials/<stock_id>`, `balance_sheet/<stock_id>`, `cashflow/<stock_id>`, `monthly_revenue/<stock_id>`, `ratios/<stock_id>`, `dividend/<stock_id>`, `news/<stock_id>` |
-| Taiwan Stock › Institutional Flow | `institutional/<stock_id>`, `margin/<stock_id>`, `shareholding/<stock_id>`, `foreign_shareholding/<stock_id>`, `gov_bank/<stock_id>`, `lending/<stock_id>`, `broker/search`, `broker/stock/<stock_id>`, `broker/trader/<trader_id>` |
+| Taiwan Stock › Institutional Flow | `institutional/<stock_id>`, `margin/<stock_id>`, `shareholding/<stock_id>`, `foreign_shareholding/<stock_id>`, `gov_bank/<stock_id>`, `lending/<stock_id>` |
 | Taiwan Stock › Other | `alerts` (注意股／處置股), `batch/<data_type>` |
 | Taiwan Stock › Sectors & Themes | `sector/overview` (板塊輪動), `sector/breadth` (上漲比例), `sector/constituents/<slug>` (成分股), `theme/overview` (題材族群), `theme/constituents/<slug>`, `theme/<slug>/index` (題材指數), `chip_breadth/<theme\|sector>` (法人買超家數比例), `chip_breadth/<scope>/<slug>` |
 | Taiwan Stock › Screener | `POST screener/run` (選股器) |
@@ -226,32 +226,3 @@ Trading a US stock perp (`NVDAUSDT` …) on any venue: also read `references/sto
 
 原始 TWSE/TPEX 開放 API（無需 API key）只在 Blave 沒有對應端點的兩種情況才用：停復牌狀態、
 全市場 PE/殖利率/PB 一次性掃描（非單支）。詳見 `references/twse-skill.md` / `references/twse-api-reference.md`。
-
----
-
-# 台股分點買賣超
-
-查詢各券商分點對特定股票的每日買賣超，透過 Blave API 存取。
-
-**Endpoint reference: `references/blave-api.md` › `broker/*`; workflow and examples: `references/twse-bsr-reference.md`**
-
-**步驟 1 — 查 broker_id（若不知道代碼）：**
-
-```
-GET /studio/market/twstock/broker/search?name=松山
-→ [{"broker_id": "9217", "broker_name": "凱基-松山"}, ...]
-```
-
-**步驟 2 — 查分點資料（擇一，單日或區間）：**
-
-```
-GET /studio/market/twstock/broker/stock/<stock_id>?date=YYYY-MM-DD
-GET /studio/market/twstock/broker/trader/<trader_id>?date=YYYY-MM-DD
-```
-
-`date` 預設今天。多日可改用 `start=YYYY-MM-DD&end=YYYY-MM-DD` 一次查區間，區間最多 366 天（超過回 400），更長請分段。資料起始 2021-06-30；當日資料台灣時間約 21:30 後才有，之前查當日回空陣列。回 503 代表資料暫不可用，稍後重試，不要當成沒有交易。
-
-回傳 long-format 陣列，欄位：`date`, `broker_id`, `broker_name`, `stock_id`, `price`, `buy`, `sell`。
-
-查詢為唯讀，**不需要 Safety Mode CONFIRM**。
-
